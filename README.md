@@ -7,14 +7,13 @@ A tablet-based, no-login restaurant ordering platform.
 
 ## 1. Team & Ownership
 
-| Feature       | Owner          | Description                                                        |
-|---------------|----------------|----------------------------------------------------------------------|
-| `menu`        | `zakariahb`    | Client browsing, cart, order submission/status, AI chat            |
-| `stock`       | `Aminemsaq`    | Stock/inventory management                                          |
-| `cashier`     | `HamzaDazIA`   | Table validation, payment/invoice, feedback, contact-staff requests |
-| `chef`        | `MrAmine999`   | Order queue by status, meal detail view                             |
-| `accounts`    | `eyubx`        | Login, staff accounts, roles/permissions, onboarding                 |
-| `rag`         | `eyubx`        | Python RAG service (separate repo/service)                          |
+| Feature      | Owner          | Description                                                         |
+|--------------|----------------|---------------------------------------------------------------------|
+| `menu`       | `zakariahb`    | Client browsing, cart, order submission/status, AI chat             |
+| `stock`      | `Aminemsaq`    | Stock/inventory management                                          |
+| `cashier`    | `HamzaDazIA`   | Table validation, payment/invoice, feedback, contact-staff requests |
+| `chef`       | `MrAmine999`   | Order queue by status, meal detail view                             |
+| `accounts`, `rag` | `eyubx`        | Login, staff accounts, roles/permissions, onboarding, Python RAG service (separate repo/service)              |
 
 > Each person **owns their feature end-to-end**: backend package, frontend feature folder, and related DB schema/tables.
 
