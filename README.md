@@ -1,6 +1,4 @@
-**This is just AI draft, changing...**
-
-# ordex - ft_transcendence 🍽️
+# ft_transcendence 🍽️
 
 A tablet-based, no-login restaurant ordering platform.
 **Stack:** React (Vite + TypeScript) · Spring Boot · PostgreSQL · Docker · Python RAG service
@@ -9,13 +7,16 @@ A tablet-based, no-login restaurant ordering platform.
 
 ## 1. Team & Ownership
 
-| Feature           | Owner (login) | Description                                                         |
-|-------------------|---------------|---------------------------------------------------------------------|
-| `menu`            | `@zakariahb`  | Client browsing, cart, order submission/status, AI chat             |
-| `stock`           | `@Aminemsaq`  | Stock/inventory management                                          |
-| `cashier`         | `@HamzaDazIA` | Table validation, payment/invoice, feedback, contact-staff requests |
-| `chef`            | `@MrAmine999` | Order queue by status, meal detail view                             |
-| `accounts`, `rag` | `@eyubx`      | Login, staff accounts, roles/permissions, onboarding, Python RAG service (separate repo/service)              |
+| Feature       | Owner          | Description                                                        |
+|---------------|----------------|----------------------------------------------------------------------|
+| `menu`        | `zakariahb`    | Client browsing, cart, order submission/status, AI chat            |
+| `stock`       | `Aminemsaq`    | Stock/inventory management                                          |
+| `cashier`     | `HamzaDazIA`   | Table validation, payment/invoice, feedback, contact-staff requests |
+| `chef`        | `MrAmine999`   | Order queue by status, meal detail view                             |
+| `accounts`    | `eyubx`        | Login, staff accounts, roles/permissions, onboarding                 |
+| `rag`         | `eyubx`        | Python RAG service (separate repo/service)                          |
+
+> Each person **owns their feature end-to-end**: backend package, frontend feature folder, and related DB schema/tables.
 
 ---
 
@@ -23,35 +24,54 @@ A tablet-based, no-login restaurant ordering platform.
 
 `main` is **locked** — no direct pushes, no direct merges without review.
 
+Branches are **feature-based and task-based**, not per-person. The branch name tells you *what* it does — you can see the whole team's activity in the branch list without asking anyone.
+
 ```
-main                (protected, always deployable)
- ├── zakariahb          (menu feature)
- ├── Aminemsaq          (stock feature)
- ├── HamzaDazIA          (cashier feature)
- ├── MrAmine999          (chef feature)
- └── eyubx          (rag, accounts feature)
+main                        (protected, always deployable)
+ ├── menu-add-cart
+ ├── menu-chat-widget
+ ├── stock-crud
+ ├── stock-low-stock-alert
+ ├── cashier-payment-flow
+ ├── cashier-invoice-pdf
+ ├── chef-order-queue
+ ├── accounts-login
+ ├── accounts-roles
+ └── rag-ingest-pipeline
 ```
 
+### Naming convention
+
+```
+<feature>-<short-task-description>
+```
+
+- `feature` = one of: `menu`, `stock`, `cashier`, `chef`, `accounts`, `rag`
+- `short-task-description` = lowercase, hyphen-separated, 2-4 words
+
+Examples: `menu-product-details`, `accounts-password-reset`, `chef-status-updates`, `rag-embedding-service`.
+
 ### Rules
-1. Create your branch from `main`, named **exactly your school/GitHub login** (e.g. `login`).
+1. Create a new branch from `main` **per task**, named `<feature>-<task>` (e.g. `menu-add-cart`), not one giant branch per person.
 2. Work **only inside your feature's folder/package** (see structure below). Touching another feature's package requires a heads-up in the team channel.
 3. Rebase on `main` regularly to avoid painful conflicts:
    ```bash
    git fetch origin
    git rebase origin/main
    ```
-4. Open a **Pull Request** into `main` when your slice is working end-to-end (build passes, feature demoable).
+4. Open a **Pull Request** into `main` when the task is working end-to-end (build passes, demoable).
 5. PRs require **at least 1 review** from another team member before merge.
 6. Squash-merge preferred, to keep `main` history clean.
 7. No `git push --force` on `main`, ever.
+8. Delete the branch after it's merged — keeps the branch list clean and readable.
 
 ```bash
 git checkout main
 git pull
-git checkout -b <your-login>
+git checkout -b menu-add-cart
 # ... work, commit ...
-git push -u origin <your-login>
-# open PR: <your-login> -> main
+git push -u origin menu-add-cart
+# open PR: menu-add-cart -> main
 ```
 
 ---
