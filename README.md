@@ -55,7 +55,10 @@ Examples: `menu-product-details`, `accounts-password-reset`, `chef-status-update
 2. Work **only inside your feature's folder/package** (see structure below). Touching another feature's package requires a heads-up in the team channel.
 3. Rebase on `main` regularly to avoid painful conflicts:
    ```bash
+   git config push.autoSetupRemote true # set it once
+   
    git fetch origin
+   
    git rebase origin/main
    ```
 4. Open a **Pull Request** into `main` when the task is working end-to-end (build passes, demoable).
