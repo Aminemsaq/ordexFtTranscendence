@@ -1,2 +1,3 @@
-dev:
-    docker compose build up
+setup:
+	./setup.sh
+	source ~/.zshrc
