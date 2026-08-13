@@ -90,5 +90,5 @@ EOF
 else
     echo -e "${BLUE}[*] $ZSHRC is already configured for Goinfre.${NC}"
 fi
-
+# test for community
 echo -e "${GREEN}[✔] Setup finished! Run 'source ~/.zshrc' to apply changes.${NC}"
