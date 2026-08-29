@@ -292,8 +292,8 @@ docker compose up --build
 
 ## 7. Definition of Done (per feature branch)
 
-- [ ] Builds and runs via `docker compose up`
-- [ ] No code added outside your feature package/folder without team agreement
-- [ ] Basic tests for services/controllers in your package
-- [ ] PR opened against `main` with a short description + screenshot/gif if UI
-- [ ] Reviewed and approved by at least one teammate
+- [ ] Builds and runs via `docker compose up`.
+- [ ] No code added outside your feature package/folder without team agreement.
+- [ ] Basic tests for services/controllers in your package.
+- [ ] PR opened against `main` with a short description + screenshot/gif if UI.
+- [ ] Reviewed and approved by at least one teammate.
