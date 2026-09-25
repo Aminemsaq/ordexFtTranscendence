@@ -1,4 +1,5 @@
 name: ordex
+
 services:
   # frontend:
   #   hostname: frontend
@@ -12,15 +13,26 @@ services:
   #     - 3000:5173
   #   networks:
   #     - ordex
-  # backend:
-  #   hostname: backend
-  #   container_name: backend
-  #   build: ./backend
-  #   volumes:
-  #     - ./backend:/app
-  #     - ~/.m2:/root/.m2
-  #   networks:
-  #     - ordex
+
+  backend:
+    hostname: backend
+    container_name: ordex_backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/ordex_db
+      SPRING_DATASOURCE_USERNAME: db_user
+      SPRING_DATASOURCE_PASSWORD: PaSsWoRd147
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ordex
+
   db:
     image: postgres:18-alpine
     container_name: ordex_postgres
@@ -32,7 +44,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - db_data:/var/lib/postgresql
+      - db_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U db_user -d ordex_db"]
       interval: 10s
@@ -40,15 +52,18 @@ services:
       retries: 5
     networks:
       - ordex
+
   # ai:
   #   hostname: ai
   #   container_name: ai
   #   build: ./ai
   #   networks:
   #     - ordex
+
 networks:
   ordex:
     name: ordex
     driver: bridge
+
 volumes:
   db_data:
