@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface SupplementRepository extends JpaRepository<Supplement, Long> {
-    List<Supplement> findByType(String type);
+
 }

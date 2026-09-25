@@ -9,6 +9,4 @@ import java.util.Optional;
 
 @Repository
 public interface SessionRepository extends JpaRepository<Session, Long> {
-    Optional<Session> findByTableIdAndEndedAtIsNull(Long tableId);
-    List<Session> findByWaiterIdAndEndedAtIsNull(Long waiterId);
 }

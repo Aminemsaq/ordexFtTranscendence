@@ -8,6 +8,4 @@ import java.util.List;
 
 @Repository
 public interface SupplementProductRepository extends JpaRepository<SupplementProduct, Long> {
-    List<SupplementProduct> findByProductIdAndStatus(Long productId, Boolean status);
-    List<SupplementProduct> findBySupplementId(Long supplementId);
 }

@@ -8,5 +8,4 @@ import java.util.List;
 
 @Repository
 public interface OrderItemSupplementRepository extends JpaRepository<OrderItemSupplement, Long> {
-    List<OrderItemSupplement> findByOrderItemId(Long orderItemId);
 }
