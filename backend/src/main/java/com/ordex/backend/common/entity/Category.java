@@ -2,4 +2,5 @@ package com.ordex.backend.common.entity;
 
 public class Category {
 
+    private String name;
 }
