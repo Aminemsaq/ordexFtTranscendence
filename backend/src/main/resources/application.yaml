@@ -2,7 +2,7 @@ spring:
   application:
     name: backend
   datasource:
-    url: jdbc:postgresql://postgres:5432/ordex_db
+    url: jdbc:postgresql://localhost:5432/ordex_db
     username: db_user
     password: PaSsWoRd147
     driver-class-name: org.postgresql.Driver
@@ -14,4 +14,4 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 server:
-  port: 8000
+  port: 8080
