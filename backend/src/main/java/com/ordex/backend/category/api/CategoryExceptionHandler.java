@@ -1,11 +1,11 @@
-package com.ordex.backend.ingredients.api;
+package com.ordex.backend.category.api;
 
 import com.ordex.backend.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
-public class StockExceptionHandler {
+public class CategoryExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)

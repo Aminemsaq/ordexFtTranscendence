@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/stock")
 @RequiredArgsConstructor
-public class StockController {
+public class IngredientsController {
 
     private final ingredientsService stockService;
 
