@@ -1,10 +1,9 @@
-package com.ordex.backend.stock.api;
+package com.ordex.backend.ingredients.api;
 
-import com.ordex.backend.common.entity.Ingredient;
-import com.ordex.backend.stock.api.dto.CreateIngredientRequest;
-import com.ordex.backend.stock.api.dto.IngredientResponse;
-import com.ordex.backend.stock.api.dto.UpdateIngredientRequest;
-import com.ordex.backend.stock.service.StockService;
+import com.ordex.backend.ingredients.api.dto.CreateIngredientRequest;
+import com.ordex.backend.ingredients.api.dto.IngredientResponse;
+import com.ordex.backend.ingredients.api.dto.UpdateIngredientRequest;
+import com.ordex.backend.ingredients.service.ingredientsService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +19,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class StockController {
 
-    private final StockService stockService;
+    private final ingredientsService stockService;
 
     @GetMapping("/ingredients")
     public ResponseEntity<List<IngredientResponse>> getIngredients() {

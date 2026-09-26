@@ -1,4 +1,4 @@
-package com.ordex.backend.stock.api.dto;
+package com.ordex.backend.ingredients.api.dto;
 
 import com.ordex.backend.common.enums.StockStatus;
 

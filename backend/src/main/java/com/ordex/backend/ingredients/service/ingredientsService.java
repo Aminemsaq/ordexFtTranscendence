@@ -1,13 +1,12 @@
-package com.ordex.backend.stock.service;
-
-import com.ordex.backend.common.entity.Ingredient;
-import com.ordex.backend.stock.api.dto.CreateIngredientRequest;
-import com.ordex.backend.stock.api.dto.IngredientResponse;
-import com.ordex.backend.stock.api.dto.UpdateIngredientRequest;
+package com.ordex.backend.ingredients.service;
 
 import java.util.List;
 
-public interface StockService {
+import com.ordex.backend.ingredients.api.dto.CreateIngredientRequest;
+import com.ordex.backend.ingredients.api.dto.IngredientResponse;
+import com.ordex.backend.ingredients.api.dto.UpdateIngredientRequest;
+
+public interface ingredientsService {
 
     List<IngredientResponse> getIngredients();
 
