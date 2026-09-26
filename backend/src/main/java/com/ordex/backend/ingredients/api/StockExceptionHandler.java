@@ -1,4 +1,4 @@
-package com.ordex.backend.stock.api;
+package com.ordex.backend.ingredients.api;
 
 import com.ordex.backend.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;

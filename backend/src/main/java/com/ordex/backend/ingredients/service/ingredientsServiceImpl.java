@@ -1,4 +1,4 @@
-package com.ordex.backend.stock.service;
+package com.ordex.backend.ingredients.service;
 
 import com.ordex.backend.common.entity.Ingredient;
 import com.ordex.backend.common.entity.IngredientCategory;
@@ -7,21 +7,22 @@ import com.ordex.backend.common.repository.IngredientCategoryRepository;
 import com.ordex.backend.common.repository.IngredientMovementRepository;
 import com.ordex.backend.common.repository.IngredientRepository;
 import com.ordex.backend.common.repository.SupplierRepository;
+import com.ordex.backend.ingredients.api.dto.CreateIngredientRequest;
+import com.ordex.backend.ingredients.api.dto.IngredientResponse;
+import com.ordex.backend.ingredients.api.dto.UpdateIngredientRequest;
 import com.ordex.backend.common.exception.ResourceNotFoundException;
-import com.ordex.backend.stock.api.dto.CreateIngredientRequest;
-import com.ordex.backend.stock.api.dto.IngredientResponse;
 import com.ordex.backend.common.enums.StockStatus;
-import com.ordex.backend.stock.api.dto.UpdateIngredientRequest;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.lang.annotation.Annotation;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class StockServiceImpl implements StockService {
+public class ingredientsServiceImpl implements ingredientsService {
 
     private final IngredientRepository ingredientRepository;
     private final SupplierRepository supplierRepository;
@@ -183,4 +184,5 @@ public class StockServiceImpl implements StockService {
                 .stockStatus(calculateStockStatus(ingredient))
                 .build();
     }
+
 }
