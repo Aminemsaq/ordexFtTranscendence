@@ -16,4 +16,6 @@ public class RefreshToken {
 
     @Column(nullable = false, unique = true, length = 255)
     private String token;
+
+    
 }
