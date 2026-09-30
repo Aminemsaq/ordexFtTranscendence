@@ -22,3 +22,9 @@ springdoc:
     path: /api-docs
   swagger-ui:
     path: /index.html
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ordex_backend
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
