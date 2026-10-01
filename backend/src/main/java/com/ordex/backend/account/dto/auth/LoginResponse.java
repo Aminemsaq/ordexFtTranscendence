@@ -1,4 +1,4 @@
-package com.ordex.backend.category.api.dto;
+package com.ordex.backend.account.dto.auth;
 
 import com.ordex.backend.common.enums.UserRole;
 

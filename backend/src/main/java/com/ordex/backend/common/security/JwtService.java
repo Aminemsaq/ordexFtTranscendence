@@ -35,7 +35,7 @@ public class JwtService {
         return Jwts.builder()
                 .issuer(props.issuer())
                 .subject(String.valueOf(userId))
-                .claim("roles", List.of(role.name()))
+                .claim("role", role.name())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plus(props.accessTokenTtl())))
                 .signWith(key)

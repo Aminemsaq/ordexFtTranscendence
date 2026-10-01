@@ -1,11 +1,12 @@
 package com.ordex.backend.account.api;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ordex.backend.account.dto.auth.LoginRequest;
-import com.ordex.backend.category.api.dto.LoginResponse;
+import com.ordex.backend.account.dto.auth.LoginResponse;
 
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class AuthController {
 
     @PostMapping("login")
-    public ResponseEntity<LoginResponse> login(@Valid LoginRequest request) {
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(null);
     }
 

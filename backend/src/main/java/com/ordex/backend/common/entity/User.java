@@ -138,10 +138,13 @@ public class User {
         this.failedPinAttempts = failedPinAttempts;
     }
 
+    public boolean isOnboarded() {
+        return this.passwordHash != null;
+    }
+
     public void setPinLocked(boolean pinLocked) {
         this.pinLocked = pinLocked;
     }
 
-    
 
 }
