@@ -1,11 +1,14 @@
 package com.ordex.backend.common.entity;
 
 import jakarta.persistence.*;
+
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import com.ordex.backend.common.enums.UserRole;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -19,20 +22,40 @@ public class User {
     @Column(nullable = false, unique = true)
     private String username;
 
-    private String password;
-
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(name = "requires_pin")
-    private Boolean requiresPin = false;
-
-    @Column(name = "pin_code")
-    private String pinCode;
+    @Column(name = "password")
+    private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole role;
+
+    @Column(nullable = false)
+    @ColumnDefault("true")
+    private boolean enabled = true;
+
+    @Column(name = "requires_pin", nullable = false)
+    @ColumnDefault("false")
+    private boolean requiresPin = false;
+
+    @Column(name = "pin")
+    private String pin;
+
+    @Column(name = "failed_pin_attempts", nullable = false)
+    @ColumnDefault("0")
+    private int failedPinAttempts = 0;
+
+    @Column(name = "pin_locked", nullable = false)
+    @ColumnDefault("false")
+    private boolean pinLocked = false;
+
+    @Column(name = "setup_token", unique = true, length = 44)
+    private String setupToken;
+
+    @Column(name = "setup_token_expires_at")
+    private Instant setupTokenExpiresAt;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -42,8 +65,6 @@ public class User {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public User() {}
-
     public Long getId() {
         return id;
     }
@@ -52,48 +73,36 @@ public class User {
         return username;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public String getEmail() {
+        return email;
     }
 
     public String getPassword() {
         return password;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public Boolean getRequiresPin() {
-        return requiresPin;
-    }
-
-    public void setRequiresPin(Boolean requiresPin) {
-        this.requiresPin = requiresPin;
-    }
-
-    public String getPinCode() {
-        return pinCode;
-    }
-
-    public void setPinCode(String pinCode) {
-        this.pinCode = pinCode;
-    }
-
     public UserRole getRole() {
         return role;
     }
 
-    public void setRole(UserRole role) {
-        this.role = role;
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public boolean isRequiresPin() {
+        return requiresPin;
+    }
+
+    public String getPin() {
+        return pin;
+    }
+
+    public int getFailedPinAttempts() {
+        return failedPinAttempts;
+    }
+
+    public boolean isPinLocked() {
+        return pinLocked;
     }
 
     public LocalDateTime getCreatedAt() {
@@ -103,5 +112,46 @@ public class User {
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public void setRequiresPin(boolean requiresPin) {
+        this.requiresPin = requiresPin;
+    }
+
+    public void setPin(String pin) {
+        this.pin = pin;
+    }
+
+    public void setFailedPinAttempts(int failedPinAttempts) {
+        this.failedPinAttempts = failedPinAttempts;
+    }
+
+    public boolean isOnboarded() {
+        return this.password != null;
+    }
+
+    public void setPinLocked(boolean pinLocked) {
+        this.pinLocked = pinLocked;
+    }
+
 
 }

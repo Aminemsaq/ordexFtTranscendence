@@ -24,7 +24,7 @@ public class Order {
 
     @Builder.Default
     @Enumerated(EnumType.STRING)
-    private OrderStatus status = OrderStatus.idle;
+    private OrderStatus status = OrderStatus.IDLE;
 
     private String note;
 
