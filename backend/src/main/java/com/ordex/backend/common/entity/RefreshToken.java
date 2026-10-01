@@ -27,7 +27,7 @@ public class RefreshToken {
     private User user;
 
     @Column(name = "expires_at")
-    private OffsetDateTime expiresAt; 
+    private OffsetDateTime expiresAt;
 
-    
+
 }

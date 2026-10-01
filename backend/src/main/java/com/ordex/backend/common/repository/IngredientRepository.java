@@ -1,25 +1,24 @@
 package com.ordex.backend.common.repository;
 
 import com.ordex.backend.common.entity.Ingredient;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
 
-    Page<Ingredient> findByActiveTrue(Pageable pageable);
+    List<Ingredient> findByActiveTrue();
 
-    Page<Ingredient> findByActiveTrueAndNameContainingIgnoreCase(
-            String name,
-            Pageable pageable
+    List<Ingredient> findByActiveTrueAndNameContainingIgnoreCase(
+            String name
     );
 
-    Page<Ingredient> findByActiveFalse(Pageable pageable);
+    List<Ingredient> findByActiveFalse();
 
-    Page<Ingredient> findByActiveFalseAndNameContainingIgnoreCase(
-            String name,
-            Pageable pageable
+    List<Ingredient> findByActiveFalseAndNameContainingIgnoreCase(
+            String name
     );
 }
