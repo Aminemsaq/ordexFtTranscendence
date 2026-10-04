@@ -6,7 +6,7 @@ build:
 	docker compose build backend
 
 db:
-	docker compose up -d db
+	docker compose up -d db adminer
 
 backend:
 	make db

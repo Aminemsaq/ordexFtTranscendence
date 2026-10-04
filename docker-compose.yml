@@ -1,3 +1,4 @@
+name: ordex
 services:
 
   frontend:
@@ -38,22 +39,33 @@ services:
   db:
     image: postgres:17-alpine
     container_name: ordex_postgres
-    hostname: db
+    hostname: ${DB_HOST}
     environment:
-      POSTGRES_USER: db_user
-      POSTGRES_PASSWORD: PaSsWoRd147
-      POSTGRES_DB: ordex_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U db_user -d ordex_db"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
       - ordex
+  adminer:
+    image: dockette/adminer:latest
+    container_name: local-adminer
+    ports:
+      - "9000:80"
+    restart: unless-stopped
+    networks:
+      - ordex
+    depends_on:
+      db:
+        condition: service_healthy
 
 networks:
   ordex:
