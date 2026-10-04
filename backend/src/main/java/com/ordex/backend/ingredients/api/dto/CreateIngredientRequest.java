@@ -1,5 +1,7 @@
 package com.ordex.backend.ingredients.api.dto;
 
+import java.time.LocalDate;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -32,4 +34,7 @@ public class CreateIngredientRequest {
 
     @NotBlank(message = "Unit is required")
     private String unit;
+
+    @NotNull(message = "Expiration date is required")
+    private LocalDate expirationDate;
 }

@@ -1,5 +1,6 @@
 package com.ordex.backend.ingredients.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.ordex.backend.common.entity.Ingredient;
@@ -28,45 +29,26 @@ public class ingredientsServiceImpl implements ingredientsService {
     private final IngredientCategoryRepository ingredientCategoryRepository;
 
     @Override
-    public List<IngredientResponse> getIngredients(String search) {
+    public List<IngredientResponse> getIngredients() {
 
-        List<Ingredient> ingredients;
-
-        if (search == null || search.isBlank()) {
-
-            ingredients = ingredientRepository.findByActiveTrue();
-
-        } else {
-
-            ingredients = ingredientRepository
-                    .findByActiveTrueAndNameContainingIgnoreCase(search);
-        }
-
-        return ingredients.stream()
+        return ingredientRepository.findByActiveTrue()
+                .stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     @Override
-    public List<IngredientResponse> getArchivedIngredients(String search) {
+    public List<IngredientResponse> getArchivedIngredients() {
 
-        List<Ingredient> ingredients;
-
-        if (search == null || search.isBlank()) {
-
-            ingredients = ingredientRepository.findByActiveFalse();
-
-        } else {
-
-            ingredients = ingredientRepository
-                    .findByActiveFalseAndNameContainingIgnoreCase(search);
-        }
-
-        return ingredients.stream()
+        return ingredientRepository.findByActiveFalse()
+                .stream()
                 .map(this::toResponse)
                 .toList();
     }
 
+    // =========================
+    // GET BY ID
+    // =========================
     @Override
     public IngredientResponse getIngredient(Long id) {
 
@@ -78,6 +60,9 @@ public class ingredientsServiceImpl implements ingredientsService {
         return toResponse(ingredient);
     }
 
+    // =========================
+    // CREATE
+    // =========================
     @Override
     public IngredientResponse createIngredient(
             CreateIngredientRequest request) {
@@ -104,6 +89,8 @@ public class ingredientsServiceImpl implements ingredientsService {
                 .minimumStock(request.getMinimumStock())
                 .price(request.getPrice())
                 .unit(request.getUnit())
+                .expirationDate(request.getExpirationDate())
+                .active(true)
                 .build();
 
         Ingredient savedIngredient =
@@ -180,13 +167,23 @@ public class ingredientsServiceImpl implements ingredientsService {
     private StockStatus calculateStockStatus(
             Ingredient ingredient) {
 
+        LocalDate expirationDate =
+                ingredient.getExpirationDate();
+
         Double quantity =
                 ingredient.getAvailableQuantity();
 
         Double minimumStock =
                 ingredient.getMinimumStock();
 
+        if (expirationDate != null
+                && expirationDate.isBefore(LocalDate.now())) {
+
+            return StockStatus.EXPIRED;
+        }
+
         if (quantity == null || quantity <= 0) {
+
             return StockStatus.OUT_OF_STOCK;
         }
 
@@ -195,7 +192,6 @@ public class ingredientsServiceImpl implements ingredientsService {
 
             return StockStatus.LOW_STOCK;
         }
-
         return StockStatus.IN_STOCK;
     }
 
@@ -222,6 +218,9 @@ public class ingredientsServiceImpl implements ingredientsService {
                 )
                 .unit(
                         ingredient.getUnit()
+                )
+                .expirationDate(
+                        ingredient.getExpirationDate()
                 )
                 .stockStatus(
                         calculateStockStatus(ingredient)

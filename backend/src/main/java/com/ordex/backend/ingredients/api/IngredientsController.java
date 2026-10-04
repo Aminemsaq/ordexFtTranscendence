@@ -22,20 +22,18 @@ public class IngredientsController {
     private final ingredientsService stockService;
 
     @GetMapping("/ingredients")
-    public ResponseEntity<List<IngredientResponse>> getIngredients(
-            @RequestParam(required = false) String search) {
+    public ResponseEntity<List<IngredientResponse>> getIngredients() {
 
         return ResponseEntity.ok(
-                stockService.getIngredients(search)
+                stockService.getIngredients()
         );
     }
 
     @GetMapping("/ingredients/archived")
-    public ResponseEntity<List<IngredientResponse>> getArchivedIngredients(
-            @RequestParam(required = false) String search) {
+    public ResponseEntity<List<IngredientResponse>> getArchivedIngredients() {
 
         return ResponseEntity.ok(
-                stockService.getArchivedIngredients(search)
+                stockService.getArchivedIngredients()
         );
     }
 

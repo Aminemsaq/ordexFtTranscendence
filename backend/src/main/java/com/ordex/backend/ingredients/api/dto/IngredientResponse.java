@@ -1,5 +1,7 @@
 package com.ordex.backend.ingredients.api.dto;
 
+import java.time.LocalDate;
+
 import com.ordex.backend.common.enums.StockStatus;
 
 import lombok.Builder;
@@ -22,6 +24,8 @@ public class IngredientResponse {
     private Double minimumStock;
 
     private String unit;
+
+    private LocalDate expirationDate;
 
     private StockStatus stockStatus;
 
