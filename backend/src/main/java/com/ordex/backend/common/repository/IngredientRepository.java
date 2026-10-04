@@ -12,13 +12,5 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
 
     List<Ingredient> findByActiveTrue();
 
-    List<Ingredient> findByActiveTrueAndNameContainingIgnoreCase(
-            String name
-    );
-
     List<Ingredient> findByActiveFalse();
-
-    List<Ingredient> findByActiveFalseAndNameContainingIgnoreCase(
-            String name
-    );
 }

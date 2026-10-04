@@ -8,9 +8,9 @@ import com.ordex.backend.ingredients.api.dto.UpdateIngredientRequest;
 
 public interface ingredientsService {
 
-    List<IngredientResponse> getIngredients(String search);
+    List<IngredientResponse> getIngredients();
 
-    List<IngredientResponse> getArchivedIngredients(String search);
+    List<IngredientResponse> getArchivedIngredients();
 
     IngredientResponse getIngredient(Long id);
 

@@ -5,6 +5,7 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -40,6 +41,9 @@ public class Ingredient {
 
     @Column(length = 10)
     private String unit;
+
+    @Column(name = "expiration_date")
+    private LocalDate expirationDate;
 
     @Column(nullable = false)
     @Builder.Default
