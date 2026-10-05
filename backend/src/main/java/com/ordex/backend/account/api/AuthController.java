@@ -7,11 +7,9 @@ import org.springframework.web.bind.annotation.*;
 
 import com.ordex.backend.account.dto.auth.LoginRequest;
 import com.ordex.backend.account.dto.auth.LoginResponse;
+import com.ordex.backend.account.service.AuthService;
 
 import jakarta.validation.Valid;
-
-import org.springframework.web.bind.annotation.CookieValue;
-import org.springframework.web.bind.annotation.PostMapping;
 
 
 @Tag(name = "Authentication Controller", description = "operations related to authentication")
@@ -19,20 +17,31 @@ import org.springframework.web.bind.annotation.PostMapping;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    @PostMapping("login")
+    AuthService authService;
+
+    public AuthController (AuthService authService) {
+        this.authService = authService;
+    }
+    
+    @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(null);
     }
 
-    @PostMapping("refresh")
-    public ResponseEntity<LoginResponse> refresh(@CookieValue(name="refreshtoken", required = true) String refreshToken) {
+    @PostMapping("/refresh")
+    public ResponseEntity<LoginResponse> refresh(@CookieValue(name="refreshtoken", required = false) String refreshToken) {
         // read new jwt token
         return ResponseEntity.ok(null);
     }
     
-    @GetMapping("onboarding")
-    public ResponseEntity<?> onboard(String token) {
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(@CookieValue(name="refreshtoken", required = false) String refreshToken) {
         return ResponseEntity.ok(null);
+    }
+
+    @GetMapping("/onboarding")
+    public ResponseEntity<?> onboard(@RequestParam String token) {
+        return ResponseEntity.ok(token);
     }
 
 }

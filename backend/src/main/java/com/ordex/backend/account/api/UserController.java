@@ -34,7 +34,7 @@ public class UserController {
     @GetMapping("/")
     public ResponseEntity<String> getAccounts() {
         System.out.println("TestTestTest");
-        System.out.println(jwtService.getSecret().length());
+        // System.out.println(jwtService.getSecret().length());
         return ResponseEntity.ok(jwtService.generateAccessToken(Long.valueOf(0), UserRole.CHEF));
     }
 

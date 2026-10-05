@@ -51,7 +51,4 @@ public class JwtService {
                 .getPayload();
     }
 
-    public String getSecret() {
-        return props.secret();
-    }
 }
