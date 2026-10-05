@@ -29,7 +29,7 @@ public class SecurityConfig {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/auth/login", "/api/auth/refresh", "/api/auth/logout").permitAll()
+                    .requestMatchers("/api/auth/login", "/api/auth/refresh", "/api/auth/logout", "/api/auth/onboarding/*").permitAll()
                     .anyRequest().permitAll()
                 ).exceptionHandling(e -> e
                     .authenticationEntryPoint((req, res, ex) -> writeError(res, 401, "UNAUTHORIZED"))

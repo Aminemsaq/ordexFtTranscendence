@@ -8,6 +8,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import com.ordex.backend.common.enums.UserRole;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,8 +25,8 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(name = "password_hash")
-    private String passwordHash;
+    @Column(name = "password")
+    private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -39,8 +40,8 @@ public class User {
     @ColumnDefault("false")
     private boolean requiresPin = false;
 
-    @Column(name = "pin_hash")
-    private String pinHash;
+    @Column(name = "pin")
+    private String pin;
 
     @Column(name = "failed_pin_attempts", nullable = false)
     @ColumnDefault("0")
@@ -49,6 +50,12 @@ public class User {
     @Column(name = "pin_locked", nullable = false)
     @ColumnDefault("false")
     private boolean pinLocked = false;
+
+    @Column(name = "setup_token", unique = true, length = 44)
+    private String setupToken;
+
+    @Column(name = "setup_token_expires_at")
+    private Instant setupTokenExpiresAt;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -70,8 +77,8 @@ public class User {
         return email;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
+    public String getPassword() {
+        return password;
     }
 
     public UserRole getRole() {
@@ -86,8 +93,8 @@ public class User {
         return requiresPin;
     }
 
-    public String getPinHash() {
-        return pinHash;
+    public String getPin() {
+        return pin;
     }
 
     public int getFailedPinAttempts() {
@@ -114,8 +121,8 @@ public class User {
         this.email = email;
     }
 
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public void setRole(UserRole role) {
@@ -130,8 +137,8 @@ public class User {
         this.requiresPin = requiresPin;
     }
 
-    public void setPinHash(String pinHash) {
-        this.pinHash = pinHash;
+    public void setPin(String pin) {
+        this.pin = pin;
     }
 
     public void setFailedPinAttempts(int failedPinAttempts) {
@@ -139,7 +146,7 @@ public class User {
     }
 
     public boolean isOnboarded() {
-        return this.passwordHash != null;
+        return this.password != null;
     }
 
     public void setPinLocked(boolean pinLocked) {

@@ -8,88 +8,85 @@ import com.ordex.backend.ingredients.service.ingredientsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/stock")
 @RequiredArgsConstructor
-public class IngredientsController { 
+public class IngredientsController {
 
-        private final ingredientsService stockService;
+    private final ingredientsService stockService;
 
-        @GetMapping("/ingredients")
-        public ResponseEntity<Page<IngredientResponse>> getIngredients(
-                        @RequestParam(required = false) String search,
-                        @RequestParam(defaultValue = "0") int page,
-                        @RequestParam(defaultValue = "8") int size) {
+    @GetMapping("/ingredients")
+    public ResponseEntity<List<IngredientResponse>> getIngredients() {
 
-                return ResponseEntity.ok(
-                                stockService.getIngredients(search, page, size));
-        }
+        return ResponseEntity.ok(
+                stockService.getIngredients()
+        );
+    }
 
-        @GetMapping("/ingredients/archived")
-        public ResponseEntity<Page<IngredientResponse>> getArchivedIngredients(
-                        @RequestParam(required = false) String search,
-                        @RequestParam(defaultValue = "0") int page,
-                        @RequestParam(defaultValue = "8") int size) {
+    @GetMapping("/ingredients/archived")
+    public ResponseEntity<List<IngredientResponse>> getArchivedIngredients() {
 
-                return ResponseEntity.ok(
-                                stockService.getArchivedIngredients(
-                                                search,
-                                                page,
-                                                size));
-        }
+        return ResponseEntity.ok(
+                stockService.getArchivedIngredients()
+        );
+    }
 
-        @GetMapping("/ingredients/{id}")
-        public ResponseEntity<IngredientResponse> getIngredient(
-                        @PathVariable Long id) {
+    @GetMapping("/ingredients/{id}")
+    public ResponseEntity<IngredientResponse> getIngredient(
+            @PathVariable Long id) {
 
-                return ResponseEntity.ok(
-                                stockService.getIngredient(id));
-        }
+        return ResponseEntity.ok(
+                stockService.getIngredient(id)
+        );
+    }
 
-        @PostMapping("/ingredients")
-        public ResponseEntity<IngredientResponse> createIngredient(
-                        @Valid @RequestBody CreateIngredientRequest request) {
+    @PostMapping("/ingredients")
+    public ResponseEntity<IngredientResponse> createIngredient(
+            @Valid @RequestBody CreateIngredientRequest request) {
 
-                IngredientResponse ingredient = stockService.createIngredient(request);
+        IngredientResponse ingredient =
+                stockService.createIngredient(request);
 
-                return ResponseEntity
-                                .status(HttpStatus.CREATED)
-                                .body(ingredient);
-        }
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(ingredient);
+    }
 
-        @PutMapping("/ingredients/{id}")
-        public ResponseEntity<IngredientResponse> updateIngredient(
-                        @PathVariable Long id,
-                        @Valid @RequestBody UpdateIngredientRequest request) {
+    @PutMapping("/ingredients/{id}")
+    public ResponseEntity<IngredientResponse> updateIngredient(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateIngredientRequest request) {
 
-                return ResponseEntity.ok(
-                                stockService.updateIngredient(id, request));
-        }
+        return ResponseEntity.ok(
+                stockService.updateIngredient(id, request)
+        );
+    }
 
-        @DeleteMapping("/ingredients/{id}")
-        public ResponseEntity<Void> deleteIngredient(
-                        @PathVariable Long id) {
+    @DeleteMapping("/ingredients/{id}")
+    public ResponseEntity<Void> deleteIngredient(
+            @PathVariable Long id) {
 
-                stockService.deleteIngredient(id);
+        stockService.deleteIngredient(id);
 
-                return ResponseEntity
-                                .noContent()
-                                .build();
-        }
+        return ResponseEntity
+                .noContent()
+                .build();
+    }
 
-        @PatchMapping("/ingredients/{id}/restore")
-        public ResponseEntity<Void> restoreIngredient(
-                        @PathVariable Long id) {
+    @PatchMapping("/ingredients/{id}/restore")
+    public ResponseEntity<Void> restoreIngredient(
+            @PathVariable Long id) {
 
-                stockService.restoreIngredient(id);
+        stockService.restoreIngredient(id);
 
-                return ResponseEntity
-                                .noContent()
-                                .build();
-        }
+        return ResponseEntity
+                .noContent()
+                .build();
+    }
 }

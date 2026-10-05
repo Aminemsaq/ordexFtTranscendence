@@ -31,8 +31,8 @@ public class AuthService {
     public LoginResponse login(LoginRequest req) {
         String identifier = req.username().trim();
         User user = userRepo.findByUsernameIgnoreCaseOrEmailIgnoreCase(identifier, identifier)
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS"));
-        String hash = (user != null && user.getPasswordHash() != null) ? user.getPasswordHash() : dummyHash;
+                .orElse(null);
+        String hash = (user != null && user.getPassword() != null) ? user.getPassword() : dummyHash;
         boolean passwordOk = encoder.matches(req.password(), hash);
         if (user == null || !passwordOk || !user.isEnabled() || !user.isOnboarded()) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS");

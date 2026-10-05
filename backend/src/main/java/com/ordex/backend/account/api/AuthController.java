@@ -1,9 +1,9 @@
 package com.ordex.backend.account.api;
 
+
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.ordex.backend.account.dto.auth.LoginRequest;
 import com.ordex.backend.account.dto.auth.LoginResponse;
@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 
 
+@Tag(name = "Authentication Controller", description = "operations related to authentication")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -29,4 +30,9 @@ public class AuthController {
         return ResponseEntity.ok(null);
     }
     
+    @GetMapping("onboarding")
+    public ResponseEntity<?> onboard(String token) {
+        return ResponseEntity.ok(null);
+    }
+
 }
