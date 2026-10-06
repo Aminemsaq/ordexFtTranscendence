@@ -5,6 +5,10 @@ A tablet-based, no-login restaurant ordering platform.
 
 ---
 
+To Generate jwt secret key:
+
+`openssl rand -base64 32`
+
 ## 1. Team & Ownership
 
 | Feature      | Owner          | Description                                                         |

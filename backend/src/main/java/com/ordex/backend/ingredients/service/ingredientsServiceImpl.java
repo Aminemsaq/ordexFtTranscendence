@@ -50,6 +50,9 @@ public class ingredientsServiceImpl implements ingredientsService {
                 .toList();
     }
 
+    // =========================
+    // GET BY ID
+    // =========================
     @Override
     public IngredientResponse getIngredient(Long id) {
 
@@ -61,6 +64,9 @@ public class ingredientsServiceImpl implements ingredientsService {
         return toResponse(ingredient);
     }
 
+    // =========================
+    // CREATE
+    // =========================
     @Override
     @Transactional
     public IngredientResponse createIngredient(
@@ -232,7 +238,6 @@ public class ingredientsServiceImpl implements ingredientsService {
 
             return StockStatus.LOW_STOCK;
         }
-
         return StockStatus.IN_STOCK;
     }
 
