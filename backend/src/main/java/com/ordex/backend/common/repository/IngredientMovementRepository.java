@@ -7,7 +7,12 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IngredientMovementRepository extends JpaRepository<IngredientMovement, Long> {
-    List<IngredientMovement> findByIngredientId(Long ingredientId);
-    void deleteByIngredientId(Long ingredientId);
+public interface IngredientMovementRepository
+        extends JpaRepository<IngredientMovement, Long> {
+
+    List<IngredientMovement> findAllByOrderByCreatedAtDesc();
+
+    List<IngredientMovement> findByIngredientIdOrderByCreatedAtDesc(
+            Long ingredientId
+    );
 }

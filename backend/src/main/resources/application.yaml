@@ -1,11 +1,13 @@
 spring:
   application:
     name: backend
+
   datasource:
     url: "jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME}"
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -24,9 +26,10 @@ springdoc:
     path: /api-docs
   swagger-ui:
     path: /index.html
+
 app:
   jwt:
     secret: ${JWT_SECRET}
     issuer: ordex_backend
     access-token-ttl: 15m
-    refresh-token-ttl: 7d
+    refresh-token-ttl: 30d
