@@ -31,11 +31,12 @@ public class UserController {
         this.userRepository = userRepository;
         this.userService = userService;
     }
+
     @GetMapping("/")
     public ResponseEntity<String> getAccounts() {
         System.out.println("TestTestTest");
         // System.out.println(jwtService.getSecret().length());
-        return ResponseEntity.ok(jwtService.generateAccessToken(Long.valueOf(0), UserRole.CHEF));
+        return ResponseEntity.ok(null);
     }
 
     @PostMapping("create")
