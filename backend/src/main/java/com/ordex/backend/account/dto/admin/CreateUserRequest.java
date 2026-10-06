@@ -6,11 +6,9 @@ import com.ordex.backend.common.enums.UserRole;
 import jakarta.validation.constraints.NotBlank;
 
 public record CreateUserRequest(
-    @NotBlank 
-    String email,
-
-    @NotBlank 
-    UserRole role
+    @NotBlank String email,
+    @NotBlank String username,
+    @NotBlank UserRole role
 ) {
 
 }

@@ -1,0 +1,78 @@
+package com.ordex.backend.account.service;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDateTime;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+
+import com.ordex.backend.common.entity.RefreshToken;
+import com.ordex.backend.common.entity.User;
+import com.ordex.backend.common.exception.ApiException;
+import com.ordex.backend.common.repository.RefreshTokenRepository;
+import com.ordex.backend.common.security.JwtProperties;
+
+@Service 
+public class RefreshTokenService {
+    
+    private final SecureTokenService secureTokenService;
+    private final RefreshTokenRepository refreshTokenRepo;
+    private final JwtProperties jwtPros;
+
+
+    public RefreshTokenService(SecureTokenService secureTokenService, RefreshTokenRepository refreshTokenRepository, JwtProperties jwtPros) {
+        this.secureTokenService = secureTokenService;
+        this.refreshTokenRepo = refreshTokenRepository;
+        this.jwtPros = jwtPros;
+    }
+
+    public String create (User user) {
+        String rawToken = secureTokenService.generate();
+
+        RefreshToken rt = new RefreshToken(
+            user, secureTokenService.hash(rawToken),
+            Instant.now().plus(jwtPros.refreshTokenTtl())
+        );
+
+        refreshTokenRepo.save(rt);
+
+        return rawToken;
+    }
+
+
+    public User validateAndGetUser(String rawToken) {
+        if (rawToken == null || rawToken.isBlank()) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_REFRESH_TOKEN");
+        }
+        String tokenHash = secureTokenService.hash(rawToken);
+        RefreshToken token = refreshTokenRepo.findByTokenHash(tokenHash)
+                    .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_REFRESH_TOKEN"));
+        if (token.getRevokedAt() != null || !token.getExpiresAt().isAfter(Instant.now())) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_REFRESH_TOKEN"); 
+        }
+        User user = token.getUser();
+        if(!user.isEnabled()) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_REFRESH_TOKEN");
+        }
+
+        token.setLastAccessedAt(Instant.now());
+
+        return user;
+        
+    }
+
+    public void invalidateToken(String rawToken) {
+        if (rawToken == null || rawToken.isBlank()) {
+            return;
+        }
+
+        String tokenHash = secureTokenService.hash(rawToken);
+        refreshTokenRepo.findByTokenHash(tokenHash).ifPresent(token -> {
+            if (token.getRevokedAt() == null)
+                token.setRevokedAt(Instant.now());
+        });
+
+    }
+    
+}

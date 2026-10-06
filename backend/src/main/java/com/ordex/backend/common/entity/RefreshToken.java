@@ -32,10 +32,13 @@ public class RefreshToken {
     private String tokenHash;
 
     @Column(name = "expires_at", nullable = false)
-    private LocalDateTime expiresAt;
+    private Instant expiresAt;
 
     @Column(name = "revoked_at")
-    private LocalDateTime revokedAt;
+    private Instant revokedAt;
+
+    @Column(name = "last_accessed_at")
+    private Instant lastAccessedAt;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
@@ -46,21 +49,17 @@ public class RefreshToken {
     private LocalDateTime updatedAt;
 
 
+    public RefreshToken() {
+
+    }
     
 
-    public RefreshToken(Long id, User user, String tokenHash, LocalDateTime expiresAt, LocalDateTime revokedAt,
-            LocalDateTime createdAt, LocalDateTime updatedAt) {
-        this.id = id;
+    public RefreshToken(User user, String tokenHash, Instant expiresAt) {
         this.user = user;
         this.tokenHash = tokenHash;
         this.expiresAt = expiresAt;
-        this.revokedAt = revokedAt;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
     }
-    
-    public RefreshToken() {
-    }
+
 
 
     public Long getId() {
@@ -75,12 +74,16 @@ public class RefreshToken {
         return tokenHash;
     }
 
-    public LocalDateTime getExpiresAt() {
+    public Instant getExpiresAt() {
         return expiresAt;
     }
 
-    public LocalDateTime getRevokedAt() {
+    public Instant getRevokedAt() {
         return revokedAt;
+    }
+    
+    public Instant getLastAccessedAt() {
+        return lastAccessedAt;
     }
 
     public LocalDateTime getCreatedAt() {
@@ -99,12 +102,16 @@ public class RefreshToken {
         this.tokenHash = tokenHash;
     }
 
-    public void setExpiresAt(LocalDateTime expiresAt) {
+    public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
     }
 
-    public void setRevokedAt(LocalDateTime revokedAt) {
+    public void setRevokedAt(Instant revokedAt) {
         this.revokedAt = revokedAt;
+    }
+    
+    public void setLastAccessedAt(Instant lastAccessedAt) {
+        this.lastAccessedAt = lastAccessedAt;
     }
 
 }

@@ -29,4 +29,4 @@ app:
     secret: ${JWT_SECRET}
     issuer: ordex_backend
     access-token-ttl: 15m
-    refresh-token-ttl: 30d
+    refresh-token-ttl: 7d

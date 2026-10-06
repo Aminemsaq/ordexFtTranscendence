@@ -1,11 +1,11 @@
 package com.ordex.backend.account.api;
 
 import com.ordex.backend.account.dto.admin.CreateUserRequest;
+import com.ordex.backend.account.service.JwtService;
 import com.ordex.backend.account.service.UserService;
 import com.ordex.backend.common.entity.User;
 import com.ordex.backend.common.enums.UserRole;
 import com.ordex.backend.common.repository.UserRepository;
-import com.ordex.backend.common.security.JwtService;
 
 import io.jsonwebtoken.Jwts;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -41,6 +41,6 @@ public class UserController {
     @PostMapping("create")
     public ResponseEntity<?> createAccount(@RequestBody @Valid CreateUserRequest createUserRequest) {
         String tokenSent = userService.createUser(createUserRequest);
-        return ResponseEntity.ok(tokenSent);
+        return ResponseEntity.ok("https://localhost:8080/api/auth/onboarding?token=" + tokenSent);
     }
 }
