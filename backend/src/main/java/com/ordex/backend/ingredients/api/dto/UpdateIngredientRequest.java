@@ -16,6 +16,10 @@ public class UpdateIngredientRequest {
     @NotNull(message = "Supplier is required")
     private Long supplierId;
 
+    @NotNull(message = "Quantity is required")
+    @PositiveOrZero(message = "Quantity cannot be negative")
+    private Double quantity;
+
     @NotNull(message = "Minimum stock is required")
     @PositiveOrZero(message = "Minimum stock cannot be negative")
     private Double minimumStock;

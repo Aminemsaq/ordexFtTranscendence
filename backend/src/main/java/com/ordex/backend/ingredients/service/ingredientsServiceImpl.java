@@ -5,10 +5,13 @@ import java.util.List;
 
 import com.ordex.backend.common.entity.Ingredient;
 import com.ordex.backend.common.entity.IngredientCategory;
+import com.ordex.backend.common.entity.IngredientMovement;
 import com.ordex.backend.common.entity.Supplier;
+import com.ordex.backend.common.enums.MovementType;
 import com.ordex.backend.common.enums.StockStatus;
 import com.ordex.backend.common.exception.ResourceNotFoundException;
 import com.ordex.backend.common.repository.IngredientCategoryRepository;
+import com.ordex.backend.common.repository.IngredientMovementRepository;
 import com.ordex.backend.common.repository.IngredientRepository;
 import com.ordex.backend.common.repository.SupplierRepository;
 import com.ordex.backend.ingredients.api.dto.CreateIngredientRequest;
@@ -27,6 +30,7 @@ public class ingredientsServiceImpl implements ingredientsService {
     private final IngredientRepository ingredientRepository;
     private final SupplierRepository supplierRepository;
     private final IngredientCategoryRepository ingredientCategoryRepository;
+    private final IngredientMovementRepository ingredientMovementRepository;
 
     @Override
     public List<IngredientResponse> getIngredients() {
@@ -46,9 +50,6 @@ public class ingredientsServiceImpl implements ingredientsService {
                 .toList();
     }
 
-    // =========================
-    // GET BY ID
-    // =========================
     @Override
     public IngredientResponse getIngredient(Long id) {
 
@@ -60,10 +61,8 @@ public class ingredientsServiceImpl implements ingredientsService {
         return toResponse(ingredient);
     }
 
-    // =========================
-    // CREATE
-    // =========================
     @Override
+    @Transactional
     public IngredientResponse createIngredient(
             CreateIngredientRequest request) {
 
@@ -96,10 +95,26 @@ public class ingredientsServiceImpl implements ingredientsService {
         Ingredient savedIngredient =
                 ingredientRepository.save(ingredient);
 
+        if (request.getQuantity() != null
+                && request.getQuantity() > 0) {
+
+            IngredientMovement movement =
+                    IngredientMovement.builder()
+                            .movementType(MovementType.PURCHASE)
+                            .quantityChange(request.getQuantity())
+                            .price(request.getPrice())
+                            .reason("Initial stock")
+                            .ingredient(savedIngredient)
+                            .build();
+
+            ingredientMovementRepository.save(movement);
+        }
+
         return toResponse(savedIngredient);
     }
 
     @Override
+    @Transactional
     public IngredientResponse updateIngredient(
             Long id,
             UpdateIngredientRequest request) {
@@ -123,12 +138,37 @@ public class ingredientsServiceImpl implements ingredientsService {
                                 + request.getSupplierId()
                 ));
 
+        Double oldQuantity = ingredient.getAvailableQuantity();
+
         ingredient.setName(request.getName());
         ingredient.setCategory(category);
         ingredient.setSupplier(supplier);
         ingredient.setMinimumStock(request.getMinimumStock());
         ingredient.setPrice(request.getPrice());
         ingredient.setUnit(request.getUnit());
+
+        if (request.getQuantity() != null) {
+
+            Double newQuantity = request.getQuantity();
+            double quantityDifference =
+                    newQuantity - oldQuantity;
+
+            ingredient.setAvailableQuantity(newQuantity);
+
+            if (quantityDifference != 0) {
+
+                IngredientMovement movement =
+                        IngredientMovement.builder()
+                                .movementType(MovementType.ADJUSTMENT)
+                                .quantityChange(quantityDifference)
+                                .price(ingredient.getPrice())
+                                .reason("Stock adjustment")
+                                .ingredient(ingredient)
+                                .build();
+
+                ingredientMovementRepository.save(movement);
+            }
+        }
 
         Ingredient savedIngredient =
                 ingredientRepository.save(ingredient);
@@ -192,9 +232,13 @@ public class ingredientsServiceImpl implements ingredientsService {
 
             return StockStatus.LOW_STOCK;
         }
+
         return StockStatus.IN_STOCK;
     }
 
+    // =========================
+    // RESPONSE MAPPING
+    // =========================
     private IngredientResponse toResponse(
             Ingredient ingredient) {
 
