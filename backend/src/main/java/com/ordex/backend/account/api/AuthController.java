@@ -70,7 +70,7 @@ public class AuthController {
 
     // later change to post (from reactjs to post method for security/logs reasons)
     @GetMapping("/onboarding")
-    public ResponseEntity<VerifyOnboardingResponse> verifyOnboarding(@RequestParam String onboardingToken) {
+    public ResponseEntity<VerifyOnboardingResponse> verifyOnboarding(@RequestParam("token") String onboardingToken) {
         return ResponseEntity.ok(authService.verifyOnboarding(onboardingToken));
     }
 

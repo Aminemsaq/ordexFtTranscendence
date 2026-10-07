@@ -8,7 +8,6 @@ import com.ordex.backend.common.repository.UserRepository;
 import jakarta.transaction.Transactional;
 
 import jakarta.validation.Valid;
-import org.antlr.v4.runtime.Token;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -92,7 +91,7 @@ public class AuthService {
 
 
     @Transactional
-    public TokenResponse completeOnboarding(@Valid CompleteOnboardingRequest request) {
+    public TokenResponse completeOnboarding(CompleteOnboardingRequest request) {
         String hashedToken = secureTokenService.hash(request.token());
         User user = userRepo.findBySetupToken(hashedToken)
                 .orElseThrow(() ->
@@ -100,7 +99,6 @@ public class AuthService {
                 );
         if (!user.isEnabled())
             throw new ApiException(HttpStatus.UNAUTHORIZED, "INACTIVE_ACCOUNT");
-
         user.setPassword(encoder.encode(request.password()));
         if (user.isRequiresPin()){
             if (request.pin() == null)

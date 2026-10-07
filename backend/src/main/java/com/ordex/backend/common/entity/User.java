@@ -51,7 +51,7 @@ public class User {
     @ColumnDefault("false")
     private boolean pinLocked = false;
 
-    @Column(name = "setup_token", unique = true, length = 44)
+    @Column(name = "setup_token", unique = true, length = 255)
     private String setupToken;
 
     @Column(name = "setup_token_expires_at")
