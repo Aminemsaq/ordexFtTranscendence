@@ -1,34 +1,39 @@
 package com.ordex.backend.account.service;
 
-import com.ordex.backend.account.dto.auth.LoginRequest;
-import com.ordex.backend.account.dto.auth.LoginResponse;
+import com.ordex.backend.account.dto.auth.*;
 import com.ordex.backend.common.entity.User;
 import com.ordex.backend.common.exception.ApiException;
 import com.ordex.backend.common.repository.UserRepository;
-import com.ordex.backend.common.security.JwtService;
 
 import jakarta.transaction.Transactional;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @Service
 public class AuthService {
     private final UserRepository userRepo;
+    private final RefreshTokenService refreshTokenService;
     private final PasswordEncoder encoder;
     private final JwtService jwtService;
     private final String dummyHash;
+    private final SecureTokenService secureTokenService;
 
-    public AuthService(UserRepository userRepo, PasswordEncoder encoder, JwtService jwtService) {
+    public AuthService(UserRepository userRepo, RefreshTokenService refreshTokenService, PasswordEncoder encoder, JwtService jwtService, SecureTokenService secureTokenService) {
         this.userRepo = userRepo;
+        this.refreshTokenService = refreshTokenService;
         this.encoder = encoder;
         this.dummyHash = encoder.encode("/s/s/s/seee");
         this.jwtService = jwtService;
+        this.secureTokenService = secureTokenService;
     }
 
     @Transactional
-    public LoginResponse login(LoginRequest req) {
+    public TokenResponse login(LoginRequest req) {
         String identifier = req.username().trim();
         User user = userRepo.findByUsernameIgnoreCaseOrEmailIgnoreCase(identifier, identifier)
                 .orElse(null);
@@ -39,7 +44,78 @@ public class AuthService {
         }
         user.setFailedPinAttempts(0);
         user.setPinLocked(false);
-        String token = jwtService.generateAccessToken(user.getId(), user.getRole());
-        return new LoginResponse(user.getId(), user.getUsername(), user.getEmail(), user.getRole(), token);
+        String jwtToken = jwtService.generateAccessToken(user.getId(), user.getRole());
+        String refreshToken = refreshTokenService.create(user);
+
+        return new TokenResponse(
+            new LoginResponse(user.getId(), user.getUsername(), user.getEmail(), user.getRole(), jwtToken),
+            refreshToken
+        );
+    }
+
+    @Transactional
+    public LoginResponse refresh(String refreshToken) {
+        User user = refreshTokenService.validateAndGetUser(refreshToken);
+        String jwtToken = jwtService.generateAccessToken(user.getId(), user.getRole());
+        return new LoginResponse(
+            user.getId(),
+            user.getUsername(),
+            user.getEmail(),
+            user.getRole(),
+            jwtToken
+        );
+    }
+
+    public void logout(String refreshToken) {
+        refreshTokenService.invalidateToken(refreshToken);
+    }
+
+    public VerifyOnboardingResponse verifyOnboarding(String onboardingToken) {
+        String hashedToken = secureTokenService.hash(onboardingToken);
+        User user = userRepo.findBySetupToken(hashedToken)
+                .orElseThrow(() ->
+                        new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS")
+                );
+
+        if (user.isOnboarded())
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED");
+
+        if (user.getSetupTokenExpiresAt().isAfter(Instant.now()))
+            throw new ApiException(HttpStatus.NOT_FOUND, "INVALID_TOKEN");
+
+        return new VerifyOnboardingResponse(
+                user.isRequiresPin(),
+                onboardingToken
+        );
+    }
+
+
+    @Transactional
+    public TokenResponse completeOnboarding(CompleteOnboardingRequest request) {
+        String hashedToken = secureTokenService.hash(request.token());
+        User user = userRepo.findBySetupToken(hashedToken)
+                .orElseThrow(() ->
+                        new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS")
+                );
+        if (!user.isEnabled())
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "INACTIVE_ACCOUNT");
+        user.setPassword(encoder.encode(request.password()));
+        if (user.isRequiresPin()){
+            if (request.pin() == null)
+                throw new ApiException(HttpStatus.BAD_REQUEST, "PIN_REQUIRED");
+            user.setPin(encoder.encode(request.pin()));
+        }
+        user.setFailedPinAttempts(0);
+        user.setPinLocked(false);
+        user.setSetupToken(null);
+        user.setSetupTokenExpiresAt(null);
+
+        String jwtToken = jwtService.generateAccessToken(user.getId(), user.getRole());
+        String refreshToken = refreshTokenService.create(user);
+
+        return new TokenResponse(
+                new LoginResponse(user.getId(), user.getUsername(), user.getEmail(), user.getRole(), jwtToken),
+                refreshToken
+        );
     }
 }

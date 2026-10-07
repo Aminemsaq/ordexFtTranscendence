@@ -15,7 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import jakarta.servlet.http.HttpServletRequest;
+import com.ordex.backend.account.service.JwtService;
+
 import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration

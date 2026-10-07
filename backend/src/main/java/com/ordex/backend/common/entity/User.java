@@ -51,7 +51,7 @@ public class User {
     @ColumnDefault("false")
     private boolean pinLocked = false;
 
-    @Column(name = "setup_token", unique = true, length = 44)
+    @Column(name = "setup_token", unique = true, length = 255)
     private String setupToken;
 
     @Column(name = "setup_token_expires_at")
@@ -64,6 +64,10 @@ public class User {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    
+    public User() {
+    }
 
     public Long getId() {
         return id;
@@ -105,6 +109,15 @@ public class User {
         return pinLocked;
     }
 
+    public String getSetupToken() {
+        return setupToken;
+    }
+
+    public Instant getSetupTokenExpiresAt() {
+        return setupTokenExpiresAt;
+    }
+
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -112,6 +125,8 @@ public class User {
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
+
+
 
     public void setUsername(String username) {
         this.username = username;
@@ -152,6 +167,15 @@ public class User {
     public void setPinLocked(boolean pinLocked) {
         this.pinLocked = pinLocked;
     }
+
+    public void setSetupToken(String setupToken) {
+        this.setupToken = setupToken;
+    }
+
+    public void setSetupTokenExpiresAt(Instant setupTokenExpiresAt) {
+        this.setupTokenExpiresAt = setupTokenExpiresAt;
+    }
+
 
 
 }

@@ -1,4 +1,4 @@
-package com.ordex.backend.common.security;
+package com.ordex.backend.account.service;
 
 import java.time.Instant;
 import java.util.Date;
@@ -10,6 +10,7 @@ import org.springframework.data.convert.Jsr310Converters.InstantToDateConverter;
 import org.springframework.stereotype.Service;
 
 import com.ordex.backend.common.enums.UserRole;
+import com.ordex.backend.common.security.JwtProperties;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -51,7 +52,4 @@ public class JwtService {
                 .getPayload();
     }
 
-    public String getSecret() {
-        return props.secret();
-    }
 }
