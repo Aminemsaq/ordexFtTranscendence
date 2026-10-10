@@ -3,7 +3,6 @@ package com.ordex.backend.common.repository;
 import com.ordex.backend.common.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.lang.foreign.Linker.Option;
 import java.util.Optional;
 import java.util.List;
 
