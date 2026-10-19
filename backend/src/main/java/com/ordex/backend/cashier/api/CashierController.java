@@ -1,9 +1,6 @@
 package com.ordex.backend.cashier.api;
 
-import com.ordex.backend.cashier.dto.LiveOrdersResponse;
-import com.ordex.backend.cashier.dto.SessionBillResponse;
-import com.ordex.backend.cashier.dto.ShiftSummaryResponse;
-import com.ordex.backend.cashier.dto.TablesResponse;
+import com.ordex.backend.cashier.dto.*;
 import com.ordex.backend.cashier.service.CashierService;
 import com.ordex.backend.cashier.service.ShiftServceImpl;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/cashier")
@@ -20,19 +19,27 @@ public class CashierController {
     private final ShiftServceImpl shiftServce;
 
     @GetMapping("/tables")
+    @PreAuthorize("hasAnyAuthority('CASHIER','MANAGER')")
+
     public ResponseEntity<TablesResponse> getTables() {
         return ResponseEntity.ok(cashierService.getAllRestaurantTable());
     }
 
-    @GetMapping("/{tableId}/bill")
+    @GetMapping("/tables/{tableId}/bill")
+    @PreAuthorize("hasAnyAuthority('CASHIER','MANAGER')")
     public ResponseEntity<SessionBillResponse> getBill(@PathVariable("tableId") long tableId) {
         return ResponseEntity.ok(cashierService.getBill(tableId));
     }
 
+    @PatchMapping("/tables/{tableId}/attention")
+    @PreAuthorize("hasAnyAuthority('CASHIER','MANAGER')")
+    public ResponseEntity<TablesResponse> setTablesAttantion(@PathVariable("tableId") long tableId) {
+        return ResponseEntity.ok( cashierService.setTablesAttantionService(tableId));
+    }
 
     @PostMapping("/sessions/{sessionId}/pay")
     @PreAuthorize("hasAnyAuthority('CASHIER','MANAGER')")
-    public ResponseEntity<Void> setPay(@PathVariable("sessionId") long sessionId, @AuthenticationPrincipal Long cashierId){
+    public ResponseEntity<Void> setOrderTablePay(@PathVariable("sessionId") long sessionId, @AuthenticationPrincipal Long cashierId){
         cashierService.setPayService(sessionId, cashierId);
         return ResponseEntity.ok().build();
     }
@@ -56,6 +63,20 @@ public class CashierController {
     public ResponseEntity<Void> setServed(@PathVariable("orderId") long orderId)
     {
         cashierService.setServedService(orderId);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/notification")
+    @PreAuthorize("hasAnyAuthority('CASHIER', 'MANAGER')")
+    public ResponseEntity<List<NotificationResponse>> getNotifications() {
+        return ResponseEntity.ok(cashierService.getNotification());
+    }
+
+    @PostMapping("/orders/{orderId}/pay")
+    @PreAuthorize("hasAnyAuthority('CASHIER', 'MANAGER')")
+    public ResponseEntity<Void> setOrderTakeAwayPayed(@PathVariable("orderId") long orderId, @AuthenticationPrincipal Long cashierId)
+    {
+        cashierService.setOrderTakeAwayPayedService(orderId, cashierId);
         return ResponseEntity.ok().build();
     }
 
