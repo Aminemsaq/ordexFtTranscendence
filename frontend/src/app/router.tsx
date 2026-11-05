@@ -13,73 +13,98 @@ import Dashboard from "@/stock/pages/Dashboard";
 import Inventory from "@/stock/pages/Inventory";
 import Movements from "@/stock/pages/Movements";
 import Analytics from "@/stock/pages/Analytics";
-
-// export function TableIndex () {
-
-// 	let params = useParams();
-//   return <div>Table Index {params.tableId}</div>;
-// }
+import { requireRole } from "@/guards/requireRole";
+import { useAuthStore } from "@/accounts/authStore";
 
 const router = createBrowserRouter([
-  ...accountsRoutes,
+  { index: true, element: <Navigate to={"/accounts/switch"} /> },
   {
-    path: "/errorpage", element: <>ERROR PAGE TEST</>
+    path: "/errorpage", element: <ErrorRouter />
   },
   {
-    path: "/menu",
-    element: <Menu />,
+    path: "/forbidden", element: <ErrorRouter status={403} message="Forbidden" />,
   },
   {
-    path: "cashier",
-    element: <TerminalLayout />,
-    // loader: usersLoader,
-    errorElement: <ErrorRouter />, // <-- React Router renders this if the loader fails
+    errorElement: <Navigate to={"/errorpage"} />, 
     children: [
-      { index: true, element: <>Cashier Home</> },
-      { path: "notification", element: <NotificationPage /> },
-      { path: "orders", element: <Orders /> },
+      ...accountsRoutes,
       {
-        path: "tables",
-        element: <Outlet />,
+        path: "/menu",
+        loader: requireRole(),
+        element: <Menu />,
+
+      },
+      {
+        path: "cashier",
+        element: <TerminalLayout />,
+        loader: requireRole(["MANAGER", "CASHIER"]),
+        errorElement: <ErrorRouter />, // <-- React Router renders this if the loader fails
         children: [
-          { index: true, element: <Tables /> },
-          { path: ":tableId", element: <>Daynamic</> },
+          { index: true, element: <>Cashier Home</> },
+          { path: "notification", element: <NotificationPage /> },
+          { path: "orders", element: <Orders /> },
+          {
+            path: "tables",
+            element: <Outlet />,
+            children: [
+              { index: true, element: <Tables /> },
+              { path: ":tableId", element: <>Daynamic</> },
+            ],
+          },
+          { path: "reports", element: <>Reports</> },
         ],
       },
-      { path: "reports", element: <>Reports</> },
-    ],
-  },
-  {
-    path: "stock",
-    element: <StockLayout />,
-    errorElement: <ErrorRouter />,
-    children: [
       {
-        index: true,
-        element: <Navigate to="dashboard" replace />,
+        path: "stock",
+        loader: requireRole(["MANAGER"]),
+        element: <StockLayout />,
+        errorElement: <ErrorRouter />,
+        children: [
+          {
+            index: true,
+            element: <Navigate to="dashboard" replace />,
+          },
+          {
+            path: "dashboard",
+            element: <Dashboard />,
+          },
+          {
+            path: "inventory",
+            element: <Inventory />,
+          },
+          {
+            path: "movements",
+            element: <Movements />,
+          },
+          {
+            path: "analytics",
+            element: <Analytics />,
+          },
+          // {
+          //   path: "settings",
+          //   element: <Settings />,
+          // },
+        ],
       },
-      {
-        path: "dashboard",
-        element: <Dashboard />,
-      },
-      {
-        path: "inventory",
-        element: <Inventory />,
-      },
-      {
-        path: "movements",
-        element: <Movements />,
-      },
-      {
-        path: "analytics",
-        element: <Analytics />,
-      },
-      // {
-      //   path: "settings",
-      //   element: <Settings />,
-      // },
-    ],
-  },
-]);
+    ]
+  }]);
+
+
+useAuthStore.subscribe((s, prev) => {
+
+  const path = router.state.location.pathname;
+
+  console.log("running useAuthStore.subscribe", path, s, prev);
+  if (prev.status === "authenticated" && s.status === "unauthenticated") {
+    if (path !== "/accounts/switch") router.navigate("/accounts/switch", { replace: true });
+    return ;
+  }
+  if (s.user?.isPinLocked && !prev.user?.isPinLocked ) {
+    const target = `/accounts/${s.user.id}/unlock`;
+    if (path !== target) {
+      router.navigate(target, { replace: true });
+    }
+  }
+});
 
 export default router;
