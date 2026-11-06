@@ -1,11 +1,14 @@
+
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
-import { Menu } from "@/menu/components/menu";
+import { Menu } from "@/menu/components/Menu";
 import TerminalLayout from "@/cashier/TerminalLayout.tsx";
 import ErrorRouter from "@/cashier/errorRouter/ErrorRouter.tsx";
 import NotificationPage from "@/cashier/components/notificationPage.tsx";
 import Tables from "@/cashier/Tables/tables";
 import Orders from "@/cashier/orders/orders";
 import accountsRoutes from "@/accounts/routes";
+import OrderType from "@/menu/components/OrderType";
+import TableActivity from "@/menu/components/TablesActivity";
 // import { usersLoader } from "@/cashier/components/cashierName";
 import StockLayout from "../stock/StockLayout";
 //import StockSettings from "@/stock/pages/Settings";
@@ -25,14 +28,17 @@ const router = createBrowserRouter([
     path: "/forbidden", element: <ErrorRouter status={403} message="Forbidden" />,
   },
   {
-    errorElement: <Navigate to={"/errorpage"} />, 
+    errorElement: <Navigate to={"/errorpage"} />,
     children: [
       ...accountsRoutes,
       {
         path: "/menu",
         loader: requireRole(),
-        element: <Menu />,
-
+        children: [
+          { index: true, Component: OrderType },
+          { path: "tables", Component: TableActivity },
+          { path: "products", Component: Menu }
+        ]
       },
       {
         path: "cashier",
@@ -97,9 +103,9 @@ useAuthStore.subscribe((s, prev) => {
   console.log("running useAuthStore.subscribe", path, s, prev);
   if (prev.status === "authenticated" && s.status === "unauthenticated") {
     if (path !== "/accounts/switch") router.navigate("/accounts/switch", { replace: true });
-    return ;
+    return;
   }
-  if (s.user?.isPinLocked && !prev.user?.isPinLocked ) {
+  if (s.user?.isPinLocked && !prev.user?.isPinLocked) {
     const target = `/accounts/${s.user.id}/unlock`;
     if (path !== target) {
       router.navigate(target, { replace: true });
