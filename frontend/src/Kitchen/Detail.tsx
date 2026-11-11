@@ -86,14 +86,14 @@ export default function Detail({ order }: OrderElmProps) {
 
                 <DialogFooter>
                     <div className="flex w-full items-center gap-1.5 p-1">
-                        <Button className="flex-1">
+                        <Button className="flex-1 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer">
                             Confirm
                         </Button>
 
                         {/* <DialogClose className="flex-1 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 text-sm font-medium">
                             Close
                         </DialogClose> */}
-                        <DialogClose render={<Button variant={"secondary"} className="flex-1">Close</Button>} />
+                        <DialogClose render={<Button variant={"secondary"} className="flex-1 bg-gray-200 cursor-pointer">Close</Button>} />
                             
                     </div>
                 </DialogFooter>

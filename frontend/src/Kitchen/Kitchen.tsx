@@ -6,6 +6,7 @@ import OrdexLogo from "./OrdexLogo";
 
 import {OrderTabs} from "./OrderTabs"
 
+
 interface Item {
     name:string,
     quantity:number,
@@ -24,7 +25,7 @@ export function Kitchen() {
 	return (
 		<>
 		
-		<header className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-2.5 flex justify-between items-center mb-2">
+		<header className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 py-2.5 flex justify-between items-center mb-2 ">
 				<OrdexLogo />
 				
 				<div className="flex flex-col items-end">
@@ -33,10 +34,10 @@ export function Kitchen() {
       					CURRENT TIME
     				</p>
 				</div>
-				
+
 		</header>
 
-		<main className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-32 min-h-screen bg-gray-100">
+		<main className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-32 min-h-screen bg-gray-100 dark:bg-gray-900">
 			
 
 			<hr />
@@ -47,28 +48,7 @@ export function Kitchen() {
 				</h1>
 				<p className="text-sm text-muted-foreground">Review incoming tickets and keep service moving.</p>
 			</div>
-
-			{/* <div className="border rounded-sm p-3 grid grid-cols-3 gap-4">
-				<Button onClick={()=>{
-					setNewOrder(!newOrder);console.log(newOrder)}}>
-						New Orders
-				</Button>
-				<Button>Accepted Orders</Button>
-				<Button>Finished Orders</Button>
-			</div>
-
-			
-			<div className="grid lg:grid-cols-3 md:grid-cols-2 gap-2">
-				{newOrder && (
-						<>
-						{[order1, order3, order4].map((order) => (
-							<OrderCard key={order.id} order={order} />
-						))}
-						</>
-						)}
-
-			</div> */}
-						
+		
 			<OrderTabs />
 		</main>
 		</>
