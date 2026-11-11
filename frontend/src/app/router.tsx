@@ -19,6 +19,7 @@ import Analytics from "@/stock/pages/Analytics";
 import { requireRole } from "@/app/guards/requireRole";
 import { useAuthStore } from "@/accounts/authStore";
 import { Reports } from "@/cashier/reports/reports";
+import { Kitchen } from "@/Kitchen/Kitchen";
 
 const router = createBrowserRouter([
   { index: true, element: <Navigate to={"/accounts/switch"} /> },
@@ -92,6 +93,10 @@ const router = createBrowserRouter([
           //   element: <Settings />,
           // },
         ],
+      },
+      {
+          path: "kitchen",
+          element: <Kitchen />
       },
     ]
   }]);
