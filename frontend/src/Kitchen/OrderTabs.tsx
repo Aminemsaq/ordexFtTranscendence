@@ -6,107 +6,32 @@ import {
 } from "@/app/components/ui/tabs"
 import type { Order } from "./Kitchen";
 import { OrderCard } from "./OrderCard";
+import { useState, useEffect } from "react";
 
 
 export function OrderTabs() {
-    const order1: Order = {
-            id: 1,
-            orderType: "DINE-IN",
-            items: [
-                {
-                    name: "Pesto Pasta",
-                    quantity: 1,
-                    note: "Gluten-free pasta"
-                },
-                {
-                    name:"Tomato Soup",
-                    quantity: 1,
-                    note: null
-                },
-                {
-                    name:"Side Garden Salad",
-                    quantity: 1,
-                    note: null
-                }]
+    
+	const [orders, setOrders] = useState<Order[]>([]);
+
+    useEffect(() => {
+        async function fetchOrders() {
+            // try {
+                const response = await fetch("http://localhost:3000/api/orders");
+
+            //     if (!response.ok) {
+            //         throw new Error("Failed to fetch orders");
+            //     }
+
+                const data: Order[] = await response.json();
+                setOrders(data);
+
+            // } catch (error) {
+            //     console.error(error);
+            // }
         }
 
-    const order2: Order = {
-		id: 2,
-		orderType: "TAKEAWAY",
-		items: [
-			{
-        		name: "Spicy Chicken Wrap",
-        		quantity: 2,
-        		note: "One wrap mild, please label"
-    		},
-    		{
-    		    name:"Lemonade",
-    		    quantity: 2,
-    		    note: null
-    		},
-    		{
-    		    name:"Chocolate Brownie",
-    		    quantity: 1,
-    		    note: "Warm if possible"
-    		},
-            {
-                name:"Side Garden Salad",
-                quantity: 1,
-                note: null
-            }
-            ]
-	}
-
-    const order4: Order = {
-		id: 4,
-		orderType: "TAKEAWAY",
-		items: [
-			{
-        		name: "Classic Burger",
-        		quantity: 3,
-        		note: "No onions — extra sauce"
-    		},
-			{
-    		    name:"Garlic Bread",
-    		    quantity: 1,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-    		{
-    		    name:"French Fries",
-    		    quantity: 2,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-			{
-    		    name:"Onion Rings",
-    		    quantity: 1,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-    		{
-    		    name:"Coca-Cola",
-    		    quantity: 1,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-			{
-    		    name:"Garlic Bread",
-    		    quantity: 1,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-    		{
-    		    name:"French Fries",
-    		    quantity: 2,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-			{
-    		    name:"Onion Rings",
-    		    quantity: 1,
-    		    note: "lorem ipsum lorem ipsum"
-    		},
-			{
-    		    name:"Garlic Bread",
-    		    quantity: 1,
-    		    note: "lorem ipsum lorem ipsum"
-    		}]
-        }
+        fetchOrders();
+    }, []);
 
     return(
         <Tabs defaultValue="New Orders" className="w-auto" >
@@ -116,9 +41,11 @@ export function OrderTabs() {
                 <TabsTrigger value="Finished Orders">Finished</TabsTrigger>
             </TabsList>
             <TabsContent value="New Orders" className={"grid lg:grid-cols-3 md:grid-cols-2 gap-2"}>
-                <OrderCard order={order1} />
+                {/* <OrderCard order={order1} />
                 <OrderCard order={order2} />
-                <OrderCard order={order4} />
+                <OrderCard order={order4} /> */}
+
+				{orders.map((order)=>(<OrderCard key={order.id} order={order}/>))}
 
 
             </TabsContent>

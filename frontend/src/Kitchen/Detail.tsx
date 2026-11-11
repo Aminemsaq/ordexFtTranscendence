@@ -12,6 +12,7 @@ import {
 import {Utensils, PaperBag } from "lucide-react";
 import type { Order } from "./Kitchen";
 import { ScrollArea } from "@/app/components/ui/scroll-area";
+import { cn } from "cn";
 
 
 
@@ -49,10 +50,12 @@ function DetailList({ items }: OrderListProps) {
 
 export default function Detail({ order }: OrderElmProps) {
 
+    const cardColor:string = order.orderType === "TAKEAWAY" ? "bg-[#6EF0C2] text-[#075748]" : "bg-[#5EB1FB] text-[#123D68]";
+
     return (
         <Dialog>
 
-			<DialogTrigger render={<Button className={"w-full bg-green-500"}>Accept</Button>}/>
+			<DialogTrigger render={<Button className={"w-full bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>Accept</Button>}/>
 
             <DialogContent showCloseButton={false}>
 
@@ -68,7 +71,7 @@ export default function Detail({ order }: OrderElmProps) {
                         </DialogDescription>
                     </DialogHeader>
 
-                    <div className="border rounded-sm p-1.5 flex items-center gap-1 font-bold">
+                    <div className={cn("border rounded-sm p-1.5 flex items-center gap-1 font-bold", cardColor)}>
                         {order.orderType === "TAKEAWAY" ? <PaperBag size={16}/> : <Utensils size={16}/>}
                         {order.orderType}
                     </div>
