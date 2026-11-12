@@ -1,9 +1,5 @@
-// import { Button } from "@/app/components/ui/button";
-import DigitalClock from "./DigitalClock";
-import OrdexLogo from "./OrdexLogo";
-// import { OrderCard } from "./OrderCard";
-// import { useState } from "react";
-
+import DigitalClock from "./header/DigitalClock";
+import OrdexLogo from "./header/OrdexLogo";
 import {OrderTabs} from "./OrderTabs"
 
 
@@ -16,7 +12,8 @@ interface Item {
 export interface Order {
     id: number;
 	orderType: string;
-	items: Item[]
+	items: Item[];
+	status: "NEW" | "ACCEPTED" | "FINISHED"
 }
 
 
@@ -37,7 +34,7 @@ export function Kitchen() {
 
 		</header>
 
-		<main className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-32 min-h-screen bg-gray-100 dark:bg-gray-900">
+		<main className="px-4 sm:px-6 md:px-8 lg:px-12 xl:px-32 min-h-screen bg-gray-100">
 			
 
 			<hr />

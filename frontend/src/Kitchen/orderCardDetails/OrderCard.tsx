@@ -1,7 +1,7 @@
 import {Card,CardAction,CardContent,CardDescription,CardFooter,CardHeader,CardTitle} from "@/app/components/ui/card"
 import {Utensils, PaperBag } from "lucide-react";
 // import { Button } from "../components/ui/button";
-import type { Order } from "./Kitchen";
+import type { Order } from "../Kitchen";
 import Detail from "./Detail";
 import { cn } from "cn";
 

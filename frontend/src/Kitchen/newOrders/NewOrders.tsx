@@ -1,7 +1,7 @@
-import {TabsContent} from "@/app/components/ui/tabs"
 import {useState, useEffect} from "react";
-import type { Order } from "./Kitchen";
-import {OrderCard} from "./OrderCard";
+import type { Order } from "../Kitchen";
+import {TabsContent} from "@/app/components/ui/tabs"
+import {OrderCard} from "../orderCardDetails/OrderCard";
 import {ReceiptText } from "lucide-react";
 
 export function NewOrders(){
@@ -45,23 +45,5 @@ export function NewOrders(){
                     )
             }
         </>
-    );
-}
-
-export function AcceptedOrders(){
-    return(
-        <TabsContent value="Accepted Orders">
-            <p>in work!</p>
-
-        </TabsContent>
-    );
-}
-
-export function FinishedOrders(){
-    return(
-        <TabsContent value="Finished Orders">
-            <p>in work!</p>
-
-        </TabsContent>
     );
 }

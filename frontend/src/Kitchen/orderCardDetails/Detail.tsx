@@ -10,11 +10,57 @@ import {
   DialogClose
 } from "@/app/components/ui/dialog";
 import {Utensils, PaperBag } from "lucide-react";
-import type { Order } from "./Kitchen";
+import type { Order } from "../Kitchen";
 import { ScrollArea } from "@/app/components/ui/scroll-area";
 import { cn } from "cn";
 
 
+////////
+// const updateOrder = async (order: Order) => {
+//     try {
+//         const response = await fetch(
+//             `http://localhost:3000/orders/${order.id}`,
+//             {
+//                 method: "PUT",
+//                 headers: {
+//                     "Content-Type": "application/json"
+//                 },
+//                 body: JSON.stringify(order)
+//             }
+//         );
+
+//         if (!response.ok) {
+//             throw new Error("Failed to update order");
+//         }
+
+//         const updatedOrder = await response.json();
+
+//         console.log("Order updated:", updatedOrder);
+
+//         return updatedOrder;
+
+//     } catch (error) {
+//         console.error("Error updating order:", error);
+//     }
+// };
+
+// const handleStatusChange = async (order: Order) => {
+
+//     const newStatus =
+//         order.status === "NEW" ? "ACCEPTED" : "FINISHED";
+
+//     const updatedOrder = {
+//         ...order,
+//         status: newStatus
+//     };
+
+//     await updateOrder(updatedOrder);
+//     window.location.reload();
+// };
+
+
+
+////////
 
 interface OrderElmProps{
     order:Order
@@ -55,7 +101,10 @@ export default function Detail({ order }: OrderElmProps) {
     return (
         <Dialog>
 
-			<DialogTrigger render={<Button className={"w-full bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>Accept</Button>}/>
+			<DialogTrigger render={<Button className={"w-full bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>
+                {/* changing the card button text according to the order status */}
+                {order.status == "NEW" ? "Accept" : order.status == "ACCEPTED" ? "Mark Finished" : "See Details"}
+                </Button>}/>
 
             <DialogContent showCloseButton={false}>
 
@@ -86,14 +135,14 @@ export default function Detail({ order }: OrderElmProps) {
 
                 <DialogFooter>
                     <div className="flex w-full items-center gap-1.5 p-1">
-                        <Button className="flex-1 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer">
-                            Confirm
-                        </Button>
+                        {order.status != "FINISHED" && (
+                            <Button onClick={() => console.log(order)}
+                                className="flex-1 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer">
+                                {order.status == "NEW" ? "Confirm" : "Finish"}
+                            </Button>
+                        )}
 
-                        {/* <DialogClose className="flex-1 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 text-sm font-medium">
-                            Close
-                        </DialogClose> */}
-                        <DialogClose render={<Button variant={"secondary"} className="flex-1 bg-gray-200 cursor-pointer">Close</Button>} />
+                        <DialogClose render={<Button className="flex-1 text-black bg-gray-200 hover:bg-gray-200 hover:opacity-80 cursor-pointer">Close</Button>} />
                             
                     </div>
                 </DialogFooter>
