@@ -1,7 +1,7 @@
 import {useState, useEffect} from "react";
-import type { Order } from "../Kitchen";
+import type { Order } from "../kitchen";
 import {TabsContent} from "@/app/components/ui/tabs"
-import {OrderCard} from "../orderCardDetails/OrderCard";
+import {OrderCard} from "../order-card-details/OrderCard";
 import {ReceiptText } from "lucide-react";
 
 export function NewOrders(){
@@ -10,7 +10,7 @@ export function NewOrders(){
         useEffect(() => {
             async function fetchOrders() {
                 try {
-                    const response = await fetch("http://localhost:3000/orders");
+                    const response = await fetch("http://localhost:3000/neworders");
     
                     if (!response.ok) {
                         throw new Error("Failed to fetch orders");

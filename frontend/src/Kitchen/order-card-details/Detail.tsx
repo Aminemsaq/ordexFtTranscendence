@@ -10,7 +10,7 @@ import {
   DialogClose
 } from "@/app/components/ui/dialog";
 import {Utensils, PaperBag } from "lucide-react";
-import type { Order } from "../Kitchen";
+import type { Order } from "../kitchen";
 import { ScrollArea } from "@/app/components/ui/scroll-area";
 import { cn } from "cn";
 

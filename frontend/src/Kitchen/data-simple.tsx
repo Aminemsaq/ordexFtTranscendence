@@ -7,7 +7,8 @@ interface Item {
 interface Order {
     id: number;
 	orderType: string;
-	items: Item[]
+	items: Item[],
+    status:string
 }
 
 function Test(){
@@ -32,6 +33,7 @@ function Test(){
     const order:Order = {
         id : 1337,
         orderType : "DINE-IN",
-        items: items
+        items: items,
+        status: "NEW"
     }
 }

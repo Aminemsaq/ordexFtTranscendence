@@ -1,7 +1,7 @@
 import {Tabs,TabsList,TabsTrigger} from "@/app/components/ui/tabs"
-import { NewOrders } from "./newOrders/NewOrders";
-import { AcceptedOrders } from "./acceptedOrders/AcceptedOrders";
-import { FinishedOrders } from "./finishedOrders/FinishedOrders";
+import { NewOrders } from "./new-orders/new-orders";
+import { AcceptedOrders } from "./accepted-orders/accepted-orders";
+import { FinishedOrders } from "./finished-orders/finished-orders";
 
 export function OrderTabs() {
 

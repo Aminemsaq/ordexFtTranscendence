@@ -1,6 +1,6 @@
-import DigitalClock from "./header/DigitalClock";
-import OrdexLogo from "./header/OrdexLogo";
-import {OrderTabs} from "./OrderTabs"
+import DigitalClock from "./header/digital-clock";
+import OrdexLogo from "./header/ordex-logo";
+import {OrderTabs} from "./order-tabs"
 
 
 interface Item {
