@@ -2,7 +2,7 @@ import type { Order } from "../kitchen";
 
 export async function getNewOrders(): Promise<Order[]> {
   const response = await fetch(
-    "http://localhost:3000/neworders"
+    "http://localhost:8080/orders"
   );
 
   if (!response.ok) {

@@ -2,48 +2,57 @@ import {TabsContent} from "@/app/components/ui/tabs"
 import { useQuery } from "@tanstack/react-query";
 import { getAcceptedOrders } from "../api/orders-api";
 import {OrderCard} from "../order-card-details/OrderCard";
-import {ReceiptText } from "lucide-react";
+import {ReceiptText, LoaderCircle, CircleAlert } from "lucide-react";
 
 export function AcceptedOrders(){
 
-    // const { data:orders, isPending, isError, error } = useQuery({
-    //     queryFn : () => getAcceptedOrders(),
-    //     queryKey : ["AcceptedOrders"],
-    // })
+    const { data:orders, isPending, isError, error } = useQuery({
+        queryFn : () => getAcceptedOrders(),
+        queryKey : ["AcceptedOrders"],
+    })
 
-    // if (isPending) {
-    //     return <p>Loading orders...</p>;
-    // }
-
-    // if (isError) {
-    //     return <p>{error.message}</p>;
-    // }
-
-    // return(
-    //     <>
-    //     {
-    //         !orders.length ?
-    //                 (
-    //                     <TabsContent value="Accepted Orders" className={"mt-50 flex flex-col justify-center items-center"}>
-    //                         <ReceiptText className="text-[#a1a1a1] size-20"/>
-    //                         <h1 className="text-[#a1a1a1] font-bold text-7xl">All caught up</h1>
-    //                         <p className=" text-[#a1a1a1] text-3xl">new orders will appear here automatically</p>
-
-    //                     </TabsContent>
-    //                 ) : 
-    //                 (
-    //                     <TabsContent value="Accepted Orders" className={"grid lg:grid-cols-3 md:grid-cols-2 gap-2"}>
-    //                         {orders.map((order)=>(<OrderCard key={order.id} order={order}/>))}
-    //                     </TabsContent>
-    //                 )
-    //         }
-    //     </>
-    // );
+    if (isPending) {
+        return (
+            <TabsContent value="Accepted Orders" className={"mt-30 sm:mt-35 md:mt-40 lg:mt-40 xl:mt-40 flex flex-col justify-center items-center"}>
+                <LoaderCircle className="animate-spin text-[#a1a1a1] size-10 sm:size-10 md:size-15 lg:size-20 xl:size-25" />
+                <h1 className="text-[#a1a1a1] font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">Loading Orders...</h1>
+                <p className=" text-[#a1a1a1] text-md sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">Please wait while we fetch your orders</p>
+            </TabsContent>
+        )
+    }
+    
+    if (isError) {
+        return (
+            <TabsContent value="Accepted Orders" className={"mt-30 sm:mt-35 md:mt-40 lg:mt-40 xl:mt-40 flex flex-col justify-center items-center"}>
+                <CircleAlert className="text-red-600 size-10 sm:size-10 md:size-15 lg:size-20 xl:size-25" />
+                <h1 className="text-red-600 font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">Failed to Load Orders!</h1>
+                <p className=" text-red-600 text-md sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">{error.message}</p>
+            </TabsContent>
+        )
+    }
 
     return(
-        <TabsContent value="Accepted Orders">
-            <p>in work!</p>
-
-        </TabsContent>
+        <>
+        {
+            !orders.length ?
+                    (
+                        <TabsContent value="Accepted Orders" className={"mt-30 sm:mt-35 md:mt-40 lg:mt-40 xl:mt-40 flex flex-col justify-center items-center"}>
+                            <ReceiptText className="text-[#a1a1a1] size-10 sm:size-10 md:size-15 lg:size-20 xl:size-25"/>
+                            <h1 className="text-[#a1a1a1] font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+                                Nothing to see here
+                            </h1>
+                            <p className=" text-[#a1a1a1] text-md sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">
+                                Go to the "New Orders" tab to accept new orders
+                            </p>
+                        </TabsContent>
+                    ) : 
+                    (
+                        <TabsContent value="Accepted Orders" className={"grid lg:grid-cols-3 md:grid-cols-2 gap-2"}>
+                            {orders.map((order)=>(<OrderCard key={order.id} order={order}/>))}
+                        </TabsContent>
+                    )
+            }
+        </>
     );
+
 }

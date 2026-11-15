@@ -103,12 +103,12 @@ export default function Detail({ order }: OrderElmProps) {
 
 			<DialogTrigger render={<Button className={"w-full bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>
                 {/* changing the card button text according to the order status */}
-                {order.status == "NEW" ? "Accept" : order.status == "ACCEPTED" ? "Mark Finished" : "See Details"}
+                {order.status == "IDLE" ? "Accept" : order.status == "ACCEPTED" ? "Mark Finished" : "See Details"}
                 </Button>}/>
 
             <DialogContent showCloseButton={false}>
 
-                <div className="flex items-center justify-between p-3">
+                <div className="flex items-center justify-between px-3 pt-3">
                     
 					<DialogHeader>
                         <DialogTitle className="font-bold">
@@ -126,10 +126,12 @@ export default function Detail({ order }: OrderElmProps) {
                     </div>
                 </div>
 
-                <hr className="mx-3" />
+                <hr  />
 
 				<ScrollArea className={"h-72"}>
+                    <DialogDescription className={"font-bold"}>Orders Items</DialogDescription>
                     <DetailList items={order.items} />
+                    {/* to add supplement */}
 				</ScrollArea>
 
 
@@ -138,7 +140,7 @@ export default function Detail({ order }: OrderElmProps) {
                         {order.status != "FINISHED" && (
                             <Button onClick={() => console.log(order)}
                                 className="flex-1 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer">
-                                {order.status == "NEW" ? "Confirm" : "Finish"}
+                                {order.status == "IDLE" ? "Confirm" : "Finish"}
                             </Button>
                         )}
 

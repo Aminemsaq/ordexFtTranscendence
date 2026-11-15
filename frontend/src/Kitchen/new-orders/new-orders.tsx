@@ -1,13 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
-import { getNewOrders } from "../api/orders-api";
+// import { getNewOrders } from "../api/orders-api";
 import {TabsContent} from "@/app/components/ui/tabs"
 import {OrderCard} from "../order-card-details/OrderCard";
 import {ReceiptText } from "lucide-react";
 import { LoaderCircle, CircleAlert } from "lucide-react"
+import { api } from "@/app/lib/http";
+import type { Order } from "../kitchen";
 
 export function NewOrders(){
     const { data:orders, isPending, isError, error } = useQuery({
-            queryFn : () => getNewOrders(),
+            queryFn : async () => {
+                const res = await api.get<Order[]>("/kitchen/orders");
+                return res.data
+            },
             queryKey : ["NewOrders"],
         })
 
@@ -31,7 +36,7 @@ export function NewOrders(){
             </TabsContent>
         )
     }
-    
+    console.log(orders);
     return(
         <>
         {

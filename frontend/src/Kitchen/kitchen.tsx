@@ -11,9 +11,9 @@ interface Item {
 
 export interface Order {
     id: number;
-	orderType: string;
+	orderType: "DINE_IN" | "TAKEAWAY";
 	items: Item[];
-	status: "NEW" | "ACCEPTED" | "FINISHED"
+	status: "IDLE" | "ACCEPTED" | "FINISHED"
 }
 
 

@@ -32,7 +32,7 @@ function OrderList({ items }: OrderListProps) {
 			</div>
 		))}
 
-		{hasMoreItems && <p className="p-1 text-sm text-muted-foreground italic">+{items.length - 3} more items (click Detail)</p>}
+		{hasMoreItems && <p className="p-1 text-sm text-muted-foreground italic">+{items.length - 3} more items (See Detail)</p>}
 	</>
 	);
 }
@@ -53,10 +53,10 @@ export function OrderCard({order}:OrderElmProps){
 					</CardAction>
 				</CardHeader>
 
-				<hr className="m-3"/>
+				<hr className="mt-1"/>
 
 				<CardContent>
-					<CardDescription>Order Items</CardDescription>
+					<CardDescription className="font-bold">Order Items</CardDescription>
 					<OrderList items={order.items}/>
 				</CardContent>
 

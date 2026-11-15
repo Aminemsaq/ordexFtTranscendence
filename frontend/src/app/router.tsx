@@ -98,6 +98,7 @@ const router = createBrowserRouter([
       },
       {
           path: "kitchen",
+          loader: requireRole(["MANAGER", "CHEF"]),
           element: <Kitchen />
       },
     ]
