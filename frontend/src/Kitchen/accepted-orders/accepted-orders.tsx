@@ -1,15 +1,19 @@
 import {TabsContent} from "@/app/components/ui/tabs"
 import { useQuery } from "@tanstack/react-query";
-import { getAcceptedOrders } from "../api/orders-api";
 import {OrderCard} from "../order-card-details/OrderCard";
 import {ReceiptText, LoaderCircle, CircleAlert } from "lucide-react";
+import { api } from "@/app/lib/http";
+import type { Order } from "../kitchen";
 
 export function AcceptedOrders(){
 
     const { data:orders, isPending, isError, error } = useQuery({
-        queryFn : () => getAcceptedOrders(),
-        queryKey : ["AcceptedOrders"],
-    })
+            queryFn : async () => {
+                const res = await api.get<Order[]>("/kitchen/orders/accepted");
+                return res.data
+            },
+            queryKey : ["Accepted Orders"],
+        })
 
     if (isPending) {
         return (

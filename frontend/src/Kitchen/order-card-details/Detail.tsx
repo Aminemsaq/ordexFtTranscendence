@@ -1,73 +1,31 @@
 import { Button } from "@/app/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-  DialogClose
-} from "@/app/components/ui/dialog";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose} from "@/app/components/ui/dialog";
 import {Utensils, PaperBag } from "lucide-react";
 import type { Order } from "../kitchen";
 import { ScrollArea } from "@/app/components/ui/scroll-area";
 import { cn } from "cn";
 
 
-////////
-// const updateOrder = async (order: Order) => {
-//     try {
-//         const response = await fetch(
-//             `http://localhost:3000/orders/${order.id}`,
-//             {
-//                 method: "PUT",
-//                 headers: {
-//                     "Content-Type": "application/json"
-//                 },
-//                 body: JSON.stringify(order)
-//             }
-//         );
-
-//         if (!response.ok) {
-//             throw new Error("Failed to update order");
-//         }
-
-//         const updatedOrder = await response.json();
-
-//         console.log("Order updated:", updatedOrder);
-
-//         return updatedOrder;
-
-//     } catch (error) {
-//         console.error("Error updating order:", error);
-//     }
-// };
-
-// const handleStatusChange = async (order: Order) => {
-
-//     const newStatus =
-//         order.status === "NEW" ? "ACCEPTED" : "FINISHED";
-
-//     const updatedOrder = {
-//         ...order,
-//         status: newStatus
-//     };
-
-//     await updateOrder(updatedOrder);
-//     window.location.reload();
-// };
-
-
-
-////////
-
 interface OrderElmProps{
     order:Order
 }
 
 interface OrderListProps {
-  items: Order["items"];
+  items: Order["items"]
+}
+
+interface ItemSupplement{
+    supplement:string[]
+}
+
+function SupplementList({ supplement }: ItemSupplement) {
+    return (
+        <div>
+            {supplement.map((supp, index) => (
+                <p key={index} className="text-sm text-muted-foreground">+ {supp}</p>
+            ))}
+        </div>
+    );
 }
 
 function DetailList({ items }: OrderListProps) {
@@ -81,12 +39,13 @@ function DetailList({ items }: OrderListProps) {
 
                     <div>
                         <p className="font-bold">{item.name}</p>
-
+                        <SupplementList supplement={item.supplements}/>
                         {item.note && (
                             <p className="text-sm text-muted-foreground">
                                 Note: {item.note}
                             </p>
                         )}
+
                     </div>
                 </div>
             ))}
@@ -103,7 +62,7 @@ export default function Detail({ order }: OrderElmProps) {
 
 			<DialogTrigger render={<Button className={"w-full bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>
                 {/* changing the card button text according to the order status */}
-                {order.status == "IDLE" ? "Accept" : order.status == "ACCEPTED" ? "Mark Finished" : "See Details"}
+                {order.status == "IDLE" ? "Accept" : order.status == "PREPARING" ? "Mark Finished" : "See Details"}
                 </Button>}/>
 
             <DialogContent showCloseButton={false}>
@@ -137,7 +96,7 @@ export default function Detail({ order }: OrderElmProps) {
 
                 <DialogFooter>
                     <div className="flex w-full items-center gap-1.5 p-1">
-                        {order.status != "FINISHED" && (
+                        {order.status != "PREPARED" && (
                             <Button onClick={() => console.log(order)}
                                 className="flex-1 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer">
                                 {order.status == "IDLE" ? "Confirm" : "Finish"}

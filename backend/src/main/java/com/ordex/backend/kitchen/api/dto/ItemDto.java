@@ -8,5 +8,5 @@ public record ItemDto(
     String name,
     BigDecimal quantity,
     String note,
-    List<SupplementDto> supplement
+    List<String> supplements
 ) {}

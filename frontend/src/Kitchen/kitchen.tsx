@@ -2,18 +2,22 @@ import DigitalClock from "./header/digital-clock";
 import OrdexLogo from "./header/ordex-logo";
 import {OrderTabs} from "./order-tabs"
 
+// interface Supplement {
+// 	name:string
+// }
 
 interface Item {
     name:string,
     quantity:number,
-    note:string | null
+    note:string | null,
+	supplements:string[]
 }
 
 export interface Order {
     id: number;
 	orderType: "DINE_IN" | "TAKEAWAY";
 	items: Item[];
-	status: "IDLE" | "ACCEPTED" | "FINISHED"
+	status: "IDLE" | "PREPARING" | "FAILED" | "PREPARED"
 }
 
 

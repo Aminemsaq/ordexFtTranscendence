@@ -1,13 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
-import { getFinishedOrders } from "../api/orders-api";
 import {TabsContent} from "@/app/components/ui/tabs";
 import {OrderCard} from "../order-card-details/OrderCard";
 import {ReceiptText, LoaderCircle, CircleAlert } from "lucide-react";
+import { api } from "@/app/lib/http";
+import type { Order } from "../kitchen";
 
 export function FinishedOrders(){
     const { data:orders, isPending, isError, error } = useQuery({
-            queryFn : () => getFinishedOrders(),
-            queryKey : ["FinishedOrders"],
+            queryFn : async () => {
+                const res = await api.get<Order[]>("/kitchen/orders/finished");
+                return res.data
+            },
+            queryKey : ["Finished Orders"],
         })
     
     if (isPending) {

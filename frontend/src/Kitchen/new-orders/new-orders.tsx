@@ -10,13 +10,13 @@ import type { Order } from "../kitchen";
 export function NewOrders(){
     const { data:orders, isPending, isError, error } = useQuery({
             queryFn : async () => {
-                const res = await api.get<Order[]>("/kitchen/orders");
+                const res = await api.get<Order[]>("/kitchen/orders/new");
                 return res.data
             },
             queryKey : ["NewOrders"],
         })
 
-
+    console.log(orders);
     if (isPending) {
         return (
             <TabsContent value="New Orders" className={"mt-30 sm:mt-35 md:mt-40 lg:mt-40 xl:mt-40 flex flex-col justify-center items-center"}>
