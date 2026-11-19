@@ -1,24 +1,16 @@
-import { Utensils, ClipboardClock, Check, ArrowUpRight } from "lucide-react";
+import { Utensils, ClipboardClock, Check } from "lucide-react";
 import type { LiveOrder } from "@/cashier/interface/liveOrders";
 import RecordPaymentDrawer from "@/cashier/orders/recordPaymentDrawer";
 import { formatTimeAgo } from "../utils/timeAgo";
-import { groupItemsByTitle } from "../utils/OrderUtils";
+import { countOrderItems } from "../utils/OrderUtils";
 import {useMarkServed} from "@/cashier/hooks/useMarkServed"
-import { ReceiptText,} from "lucide-react";
-
-export function ButtonTriggerOfOrder() {
-    return (
-        <button className="flex flex-row gap-2 bg-white   rounded-lg border border-[#C43E18] w-full text-[#450C3F] font-giest font-normal text-base px-3 py-3 justify-center items-center cursor-pointer">
-            <p className="font-giest font-medium text-lg">View bill</p>
-            <ArrowUpRight strokeWidth={2} className="w-5 h-5 mb-1" />
-        </button>
-    )
-}
 
 export default function BoxOrder(order: LiveOrder) {
     const isTakeaway = order.orderType === "TAKEAWAY";
     const locationName = isTakeaway ? "Takeaway" : order.tableName ?? "Unknown";
     const mutation = useMarkServed();
+    const isPrepared = order.status === "PREPARED";
+    const isServed = order.status === "SERVED";
     
     return (
         <article className="flex w-full flex-col gap-3 rounded-lg border border-[#E4EAF0] bg-white p-4 ">
@@ -42,21 +34,21 @@ export default function BoxOrder(order: LiveOrder) {
                     #{order.orderId}
                 </h3>
                 <span className="font-geist text-base font-normal text-[#526D82]">
-                    {order.items.length} items
+                    {countOrderItems(order.items)} items
                 </span>
             </div>
 
             <div className="flex flex-col ">
-                {groupItemsByTitle(order.items).map((item) => (
+                {order.items.map((item) => (
                     <div
-                        key={`${item.quantity}-${item.title}`}
+                        key={item.orderItemId}
                         className="flex items-center  font-geist text-[1.15rem] font-normal text-[#29465C]">
                         <span className="mr-3 shrink-0  text-[#526D82]">
                             {item.quantity}×
                         </span>
                         <span>{item.title}</span>
                     </div>
-                ))}
+                ))} 
             </div>
 
             <div className="flex items-center py-1  justify-between gap-3.5 border-t-2 border-dashed border-[#E1E8EE] pt-2">
@@ -67,66 +59,34 @@ export default function BoxOrder(order: LiveOrder) {
                     {(order.paymentSubtotal + order.paymentTaxes).toFixed(2)}MAD
                 </span>
             </div>
-            {order.status === "PREPARED" || (order.status === "SERVED" && isTakeaway) ?
-                <div className="flex flex-col justify-center items-center">
-                    {isTakeaway ?
-                        <RecordPaymentDrawer
-                            orderId={order.orderId}
-                            tableName={locationName}
-                            orderType={order.orderType}
-                            items={order.items}
-                            children={<>
-                                <ReceiptText />
-                                <span className="font-geist text-[1.1rem] font-medium">Record payment</span>
-                            </>}
-                            paymentSubtotal={order.paymentSubtotal}
-                            paymentTaxes={order.paymentTaxes}
-                        />
-                        :
-                        <div className="flex w-full flex-col items-center justify-center gap-2" >
-                            <button className="flex flex-row gap-2 bg-[#561B0B]  rounded-lg w-full text-white font-giest font-normal text-base px-3 py-4 justify-center items-center cursor-pointer "
-                                disabled={mutation.isPending}
-                                onClick={() => (
-                                    mutation.mutate(order.orderId)
-                                )
-                                }
-                            >
-                                <Check />
-                                <p className="font-giest font-medium text-base" >Mark as served</p>
-                            </button>
-
-                            <RecordPaymentDrawer
-                            orderId={order.orderId}
-                            tableName={locationName}
-                            orderType={order.orderType}
-                            items={order.items}
-                            paymentSubtotal={order.paymentSubtotal}
-                            paymentTaxes={order.paymentTaxes}
-                            triggerClassName="w-full"
-                            children={<ButtonTriggerOfOrder />} />
-                        </div>
-                    }
-                </div> :
-                order.status === "SERVED" ?
-                    <>
-
-                        <div className="flex flex-row gap-1 items-center justify-baseline  font-giest font-medium  text-[1rem] text-green-900">
-                        
-                            <Check className="text-green-900 text-[1rem]" />
-                            <p>Served</p>
-                        </div>
-                        {/* <DrawerTriggerOfOrder/> */}
-                          <RecordPaymentDrawer
-                            orderId={order.orderId}
-                            tableName={locationName}
-                            orderType={order.orderType}
-                            items={order.items}
-                            paymentSubtotal={order.paymentSubtotal}
-                            paymentTaxes={order.paymentTaxes}
-                            triggerClassName="w-full"
-                            children={<ButtonTriggerOfOrder />} />
-                    </> : null
-            }
+            {!isTakeaway && isPrepared && (
+                <button
+                    type="button"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#561B0B] px-3 py-4 text-white"
+                    disabled={mutation.isPending}
+                    onClick={() => mutation.mutate(order.orderId)}
+                >
+                    <Check aria-hidden="true" />
+                    <span className="font-geist text-base font-medium">Mark as served</span>
+                </button>
+            )}
+            {!isTakeaway && isServed && (
+                <div className="flex items-center gap-1 font-geist text-base font-medium text-green-900">
+                    <Check aria-hidden="true" />
+                    <span>Served</span>
+                </div>
+            )}
+            {(isPrepared || isServed) && (
+                <RecordPaymentDrawer
+                    orderId={order.orderId}
+                    tableName={locationName}
+                    orderType={order.orderType}
+                    orderStatus={order.status}
+                    items={order.items}
+                    paymentSubtotal={order.paymentSubtotal}
+                    paymentTaxes={order.paymentTaxes}
+                />
+            )}
         </article>
     );
 }
