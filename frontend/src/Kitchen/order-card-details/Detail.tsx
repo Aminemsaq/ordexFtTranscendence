@@ -4,6 +4,8 @@ import {Utensils, PaperBag } from "lucide-react";
 import type { Order } from "../kitchen";
 import { ScrollArea } from "@/app/components/ui/scroll-area";
 import { cn } from "cn";
+import { NewAction } from "./action-button/NewAction";
+import { AcceptedAction } from "./action-button/AcceptedAction";
 
 
 interface OrderElmProps{
@@ -60,7 +62,7 @@ export default function Detail({ order }: OrderElmProps) {
     return (
         <Dialog>
 
-			<DialogTrigger render={<Button className={"w-full bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>
+			<DialogTrigger render={<Button className={"w-full h-10 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer"}>
                 {/* changing the card button text according to the order status */}
                 {order.status == "IDLE" ? "Accept" : order.status == "PREPARING" ? "Mark Finished" : "See Details"}
                 </Button>}/>
@@ -94,20 +96,58 @@ export default function Detail({ order }: OrderElmProps) {
 				</ScrollArea>
 
 
-                <DialogFooter>
-                    <div className="flex w-full items-center gap-1.5 p-1">
-                        {order.status != "PREPARED" && (
-                            <Button onClick={() => console.log(order)}
-                                className="flex-1 bg-green-500 hover:bg-green-500 hover:opacity-80 cursor-pointer">
-                                {order.status == "IDLE" ? "Confirm" : "Finish"}
-                            </Button>
-                        )}
+                {order.status == "IDLE" ? <NewAction order={order}/>
+                    :
+                    order.status == "PREPARING" ? <AcceptedAction order={order}/>
+                        :
+                        <DialogFooter>
+                            <DialogClose render={<Button className="h-10 w-full text-black bg-gray-200 hover:bg-gray-200 hover:opacity-80 cursor-pointer">Close</Button>} />
+                        </DialogFooter>
+                }
 
-                        <DialogClose render={<Button className="flex-1 text-black bg-gray-200 hover:bg-gray-200 hover:opacity-80 cursor-pointer">Close</Button>} />
-                            
-                    </div>
-                </DialogFooter>
             </DialogContent>
         </Dialog>
     );
 }
+
+
+// import {
+//   Accordion,
+//   AccordionContent,
+//   AccordionItem,
+//   AccordionTrigger,
+// } from "@/app/components/ui/accordion"
+
+// const items = [
+//   {
+//     value: "notifications",
+//     trigger: "Notification Settings",
+//     content:
+//       "Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.",
+//   },
+//   {
+//     value: "privacy",
+//     trigger: "Privacy & Security",
+//     content:
+//       "Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, review active sessions, and configure data sharing preferences. You can also download your data or delete your account.",
+//   },
+//   {
+//     value: "billing",
+//     trigger: "Billing & Subscription",
+//     content:
+//       "View your current plan, payment history, and upcoming invoices. Update your payment method, change your subscription tier, or cancel your subscription.",
+//   },
+// ]
+
+// export function AccordionMultiple() {
+//   return (
+//     <Accordion multiple className="max-w-lg" defaultValue={["notifications"]}>
+//       {items.map((item) => (
+//         <AccordionItem key={item.value} value={item.value}>
+//           <AccordionTrigger>{item.trigger}</AccordionTrigger>
+//           <AccordionContent>{item.content}</AccordionContent>
+//         </AccordionItem>
+//       ))}
+//     </Accordion>
+//   )
+// }
