@@ -1,5 +1,6 @@
 import logging
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 import asyncpg
 from fastapi import FastAPI, HTTPException, Request
@@ -22,21 +23,41 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     configure_logging()
     settings = Settings.from_env()
+    documents = read_dataset(settings.dataset)  # a broken FAQ.md still fails loudly at startup
     pool = await open_pool(settings)
     try:
         gemini = Gemini(settings)
         try:
-            changed, removed = await reconcile(pool, gemini, "dataset", read_dataset(settings.dataset))
-            logger.info("dataset_ingested", extra={"fields": {"changed": changed, "removed": removed}})
             app.state.settings = settings
             app.state.pool = pool
             app.state.chat = ChatService(pool, gemini)
             app.state.catalog = CatalogService(pool, gemini)
-            yield
+            ingest = asyncio.create_task(ingest_dataset(pool, gemini, documents))
+            try:
+                yield
+            finally:
+                ingest.cancel()
+                with suppress(asyncio.CancelledError):
+                    await ingest
         finally:
             await gemini.close()
     finally:
         await pool.close()
+
+
+async def ingest_dataset(pool, gemini: Gemini, documents: dict[str, str]) -> None:
+    """Embed the FAQ, waiting out Gemini rate limits instead of crashing startup."""
+    delay = 5.0
+    while True:
+        try:
+            changed, removed = await reconcile(pool, gemini, "dataset", documents)
+            logger.info("dataset_ingested", extra={"fields": {"changed": changed, "removed": removed}})
+            return
+        except GeminiFailure as failure:
+            wait = failure.retry_after or delay
+            logger.warning("dataset_ingest_retry", extra={"fields": {"status": failure.status, "wait": wait}})
+            await asyncio.sleep(wait)
+            delay = min(delay * 2, 300)
 
 
 app = FastAPI(lifespan=lifespan, title="Ordex RAG service", redoc_url=None)

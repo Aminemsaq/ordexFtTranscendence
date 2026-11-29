@@ -26,9 +26,20 @@ def is_retryable(error: errors.APIError) -> bool:
     return code == 429 or 500 <= code < 600
 
 
-def failure_from(error: errors.APIError) -> GeminiFailure:
-    return GeminiFailure(429 if error.code == 429 else 502)
+def retry_delay(error: errors.APIError) -> float | None:
+    body = error.details if isinstance(error.details, dict) else {}
+    for item in (body.get("error") or {}).get("details") or []:
+        if isinstance(item, dict) and str(item.get("@type", "")).endswith("RetryInfo"):
+            try:
+                return float(str(item.get("retryDelay", "")).rstrip("s"))
+            except ValueError:
+                return None
+    return None
 
+def failure_from(error: errors.APIError) -> GeminiFailure:
+    if error.code == 429:
+        return GeminiFailure(429, retry_delay(error))
+    return GeminiFailure(502)
 
 class Gemini:
     def __init__(self, settings: Settings):
