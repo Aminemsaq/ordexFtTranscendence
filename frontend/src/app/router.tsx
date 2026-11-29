@@ -1,5 +1,5 @@
 
-import { createBrowserRouter, Navigate, Outlet } from "react-router";
+import { createBrowserRouter, Navigate, Outlet, redirect } from "react-router";
 import { Menu } from "@/menu/components/Menu";
 import TerminalLayout from "@/cashier/TerminalLayout.tsx";
 import ErrorRouter from "@/app/errorRouter/ErrorRouter";
@@ -26,16 +26,22 @@ import { DineInGuard, NoSessionGuard, SessionGuard } from "@/menu/guards/RouteGu
 
 
 const router = createBrowserRouter([
-  { index: true, element: <Navigate to={"/accounts/switch"} /> },
   {
-    path: "/errorpage", element: <ErrorRouter />
-  },
-  {
-    path: "/forbidden", element: <ErrorRouter status={403} message="Forbidden" />,
-  },
-  {
-    errorElement: <Navigate to={"/errorpage"} />,
+    path: "/",
+    element: <Outlet />,
+    errorElement: <ErrorRouter />,
     children: [
+      {
+        index: true,
+        loader: () =>
+          redirect(useAuthStore.getState().accounts.length > 0 ? "/accounts/switch" : "/accounts/login"),
+      },
+      {
+        path: "/errorpage", element: <ErrorRouter />
+      },
+      {
+        path: "/forbidden", element: <ErrorRouter status={403} message="Forbidden" />,
+      },
       ...accountsRoutes,
       {
         path: "/menu",
