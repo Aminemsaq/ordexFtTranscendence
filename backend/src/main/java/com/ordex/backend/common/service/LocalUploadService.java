@@ -6,7 +6,6 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.Set;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
@@ -46,40 +45,32 @@ public class LocalUploadService {
             .normalize();
     }
 
-    public String replaceAvatar(
-        MultipartFile file,
-        String oldFileName
-    ) throws IOException {
-        if (oldFileName != null && !oldFileName.isBlank()) {
-            Files.deleteIfExists(avatarDir.resolve(oldFileName).normalize());
+    public String addAvatar(MultipartFile file) throws IOException {
+        return storeImage(avatarDir, file);
+    }
+
+    public void deleteAvatar(String fileName) {
+        if (fileName == null || fileName.isBlank()) return;
+        try {
+            Path target = avatarDir.resolve(fileName).normalize();
+            if (avatarDir.equals(target.getParent())) {
+                Files.deleteIfExists(target);
+            }
+        } catch (IllegalArgumentException | IOException exception) {
+            log.warn("Could not remove avatar {}", fileName, exception);
         }
-
-        validateImage(file);
-
-        String extension = getSafeExtension(file.getOriginalFilename());
-        String fileName = UUID.randomUUID() + extension;
-
-        Path newPath = avatarDir.resolve(fileName).normalize();
-        if (!newPath.startsWith(avatarDir)) {
-            throw new IllegalArgumentException("Invalid file path");
-        }
-        Files.copy(
-            file.getInputStream(),
-            newPath,
-            StandardCopyOption.REPLACE_EXISTING
-        );
-        return fileName;
     }
 
     public String addProductImage(MultipartFile file) throws IOException {
+        return storeImage(productDir, file);
+    }
+
+    private String storeImage(Path dir, MultipartFile file) throws IOException {
         validateImage(file);
-        if (file.getSize() > 5 * 1024 * 1024) {
-            throw new IllegalArgumentException("Image must be at most 5 MB.");
-        }
         String fileName =
             UUID.randomUUID() + getSafeExtension(file.getOriginalFilename());
-        Files.createDirectories(productDir);
-        Path target = productDir.resolve(fileName);
+        Files.createDirectories(dir);
+        Path target = dir.resolve(fileName);
         try (InputStream input = file.getInputStream()) {
             Files.copy(input, target);
         } catch (IOException exception) {

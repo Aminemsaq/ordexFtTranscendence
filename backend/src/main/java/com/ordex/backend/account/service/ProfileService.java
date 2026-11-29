@@ -92,11 +92,13 @@ public class ProfileService {
     public void uploadAvatar(Long userId, UploadAvatar request) throws IOException {
         User user = userRepo.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
-        // System.out.println("Uploading....");
-        String newAvatarFileName = localUploadService.replaceAvatar(request.avatar(), user.getUserProfile().getAvatarPath());
-        // System.out.println("Uploaded....");
-        user.getUserProfile().setAvatarPath(newAvatarFileName);
-        userRepo.save(user);
+        UserProfile profile = user.getUserProfile();
+        String previousAvatar = profile.getAvatarPath();
+
+        // Validate and store the new file first, so a rejected upload keeps the current avatar.
+        profile.setAvatarPath(localUploadService.addAvatar(request.avatar()));
+        userRepo.saveAndFlush(user);
+        localUploadService.deleteAvatar(previousAvatar);
     }
 
     public void changePin(Long userId, ChangePinRequest request) {
