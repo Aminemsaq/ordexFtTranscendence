@@ -88,26 +88,35 @@ function Products({ sid }: Choicespros) {
                 }
               />
 
-              <DialogContent className="max-h-[90dvh]  sm:max-w-lg">
-                <div className="flex flex-col gap-5 ">
+              <DialogContent className="flex max-h-[90dvh] flex-col gap-0 p-0 sm:max-w-lg">
+                <div className="flex shrink-0 items-center gap-4 p-4 pr-12">
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    className="size-20 shrink-0 rounded-xl object-cover sm:size-24"
+                  />
 
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={c.image}
-                      alt={c.title}
-                      className="size-24 shrink-0 rounded-xl object-cover"
-                    />
-
-                    <div className="min-w-0">
-                      <h2 className="text-xl font-bold">
-                        {c.title}
-                      </h2>
-                      <p className="font-semibold text-[#e85d2a]">
-                        {c.price} MAD
-                      </p>
-                    </div>
+                  <div className="min-w-0">
+                    <h2 className="wrap-break-word text-xl font-bold">
+                      {c.title}
+                    </h2>
+                    <p className="font-semibold text-[#e85d2a]">
+                      {c.price} MAD
+                    </p>
                   </div>
-                  <p className="text-wrap">{c.description}</p>
+                </div>
+
+                <div
+                  className="
+                    flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pb-4
+                    [&::-webkit-scrollbar]:w-2
+                    [&::-webkit-scrollbar-track]:bg-gray-100
+                    [&::-webkit-scrollbar-thumb]:rounded-full
+                    [&::-webkit-scrollbar-thumb]:bg-gray-400
+                    [&::-webkit-scrollbar-thumb:hover]:bg-gray-500
+                  "
+                >
+                  <p className="wrap-break-word">{c.description}</p>
                   <div className="flex items-center justify-between">
                     <span className="font-semibold">Quantity</span>
 
@@ -153,6 +162,9 @@ function Products({ sid }: Choicespros) {
                   "
                     />
                   </div>
+                </div>
+
+                <div className="shrink-0 border-t p-4">
                   <DialogClose render={
                     <Button
                       onClick={() => createOrderItem(c)}
