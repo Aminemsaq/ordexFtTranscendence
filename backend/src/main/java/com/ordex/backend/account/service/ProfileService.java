@@ -72,7 +72,7 @@ public class ProfileService {
         return userRepo.searchPeople(pattern)
                 .stream().map(user -> new PeopleSearchResponse(
                         user.getId(), user.getUserProfile().getFirstName(), user.getUserProfile().getLastName(),
-                        user.getUsername(), LocalUploadService.buildPublicUrl("avatars", user.getUserProfile().getAvatarPath())))
+                        user.getUsername(), localUploadService.buildPublicUrl("avatars", user.getUserProfile().getAvatarPath())))
                 .toList();
     }
 
