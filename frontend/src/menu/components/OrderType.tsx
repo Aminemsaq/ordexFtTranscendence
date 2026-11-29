@@ -33,7 +33,6 @@ function OrderType() {
 
             useOrderStatus.getState().setSession(sessionId);
             useOrder.setState({ items: [], total: 0, type: "TAKEAWAY", tableId: 0 });
-            localStorage.setItem('sessionId', sessionId);
             navigate("/menu/products");
         } catch (error) {
             console.log(error);

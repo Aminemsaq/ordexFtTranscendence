@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,4 +29,8 @@ public class SessionController {
         return sessionService.takeAwaySession(waiterId);
     }
 
+    @GetMapping("/session/{id}/active")
+    public boolean isSessionActive(@AuthenticationPrincipal Long waiterId, @PathVariable Long id) {
+        return sessionService.isActive(waiterId, id);
+    }
 }

@@ -66,4 +66,9 @@ public class SessionService {
                 return newSession.getId();
 
         }
+
+        public boolean isActive(Long waiterId, Long sessionId) {
+            return sessionRepository
+                .existsByIdAndEndedAtIsNullAndWaiterStaffAccount_User_Id(sessionId, waiterId);
+        }
 }

@@ -50,6 +50,7 @@ export default function useMenu() {
                         const data: { sessionId: number } = JSON.parse(event.data);
                         if (String(data.sessionId) !== useOrderStatus.getState().sessionId) break;
 
+                        queryClient.removeQueries({ queryKey: ["session-active"] });
                         useOrder.getState().resetorder();
                         useOrder.persist.clearStorage();
                         useOrderStatus.persist.clearStorage();
