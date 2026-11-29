@@ -13,5 +13,6 @@ export type SidebarNavGroup = {
 
 export type SidebarUser = {
   name: string;
+  avatar: string;
   role: string;
 };

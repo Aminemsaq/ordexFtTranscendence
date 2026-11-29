@@ -56,6 +56,7 @@ export default function StockLayout() {
       <StockSidebar
         user={{
           name: userName,
+          avatar: user?.avatar ?? "",
           role: user?.role ?? "",
         }}
         onLogout={() => void handleLogout()}

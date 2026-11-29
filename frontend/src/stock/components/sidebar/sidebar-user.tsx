@@ -2,6 +2,7 @@ import { LogOut } from "lucide-react";
 import { Link } from "react-router";
 
 import type { SidebarUser } from "@/stock/types/sidebar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar";
 
 type Props = {
   user: SidebarUser;
@@ -45,25 +46,18 @@ export function SidebarUser({ user, onLogout }: Props) {
     >
       <Link
         to="/profile"
-        aria-label="View profile"
+        tabIndex={-1}
         aria-hidden="true"
-        className="
-          flex
-          size-[34px]
-          shrink-0
-          items-center
-          justify-center
-          rounded-full
-          bg-stock-accent
-          text-xs
-          font-semibold
-          tracking-[0.02em]
-          text-stock-fg
-          group-data-[collapsible=icon]:size-10
-        "
+        className="shrink-0 rounded-full"
       >
-        {getInitials(user.name)}
+        <Avatar className="size-[34px] group-data-[collapsible=icon]:size-10">
+          <AvatarImage src={user.avatar} alt="" />
+          <AvatarFallback className="bg-stock-accent text-xs font-semibold tracking-[0.02em] text-stock-fg">
+            {getInitials(user.name)}
+          </AvatarFallback>
+        </Avatar>
       </Link>
+
 
       <Link
         to="/profile"
