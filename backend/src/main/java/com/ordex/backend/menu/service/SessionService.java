@@ -1,7 +1,6 @@
 package com.ordex.backend.menu.service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -24,7 +23,7 @@ public class SessionService {
         private final RestaurantTableRepository restaurantTableRepository;
         private final StaffAccountRepository staffAccountRepository;
 
-        @Transactional 
+        @Transactional
         public Long dinInSession(Long waiterId, Long tableid) {
                 Session newSession = new Session();
                 StaffAccount waiter = staffAccountRepository.findByUserId(waiterId)
@@ -42,7 +41,7 @@ public class SessionService {
                 return newSession.getId();
         }
 
-        @Transactional 
+        @Transactional
         public Long takeAwaySession(Long waiterId) {
                 Session newSession = new Session();
                 StaffAccount waiter = staffAccountRepository.findByUserId(waiterId)
