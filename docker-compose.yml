@@ -39,7 +39,7 @@ services:
       - uploads:/app/uploads
     environment:
       APP_URL: ${APP_URL:?}
-      DB_HOST: db                  # Docker-specific value, overrides .env's localhost
+      DB_HOST: db
       DB_PORT: ${DB_PORT:-5432}
       DB_NAME: ${DB_NAME:?}
       DB_USER: ${DB_USER:?}
@@ -49,7 +49,7 @@ services:
       JWT_ISSUER: ${JWT_ISSUER:-ordex}
       JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-1h}
       JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-30d}
-      UPLOAD_DIR: /app/uploads     # must match the volume mount path
+      UPLOAD_DIR: /app/uploads
       MAIL_HOST: ${MAIL_HOST:-mail}
       MAIL_PORT: ${MAIL_PORT:-1025}
       MAIL_USERNAME: ${MAIL_USERNAME:-}
@@ -96,6 +96,7 @@ services:
   rag_db:
     container_name: rag_db
     image: pgvector/pgvector:0.8.7-pg17-bookworm
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${RAG_DB_NAME:?}
       POSTGRES_USER: ${RAG_DB_USER:?}
@@ -113,6 +114,7 @@ services:
   db:
     image: postgres:17-alpine
     container_name: ordex_postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME:?}
       POSTGRES_USER: ${DB_USER:?}
@@ -126,27 +128,15 @@ services:
       retries: 5
     networks:
       - ordex
-# to be removed in dev
-  adminer:
-    image: dockette/adminer:latest
-    container_name: local-adminer
-    ports:
-      - "9000:80"
-    restart: unless-stopped
-    networks:
-      - ordex
-    depends_on:
-      db:
-        condition: service_healthy
-# ---------------------------
+
   mailpit:
     container_name: mail
     image: axllent/mailpit:v1.34
     networks:
       - ordex
     ports:
-      - "8025:8025"   # web UI
-      - "1025:1025"   # SMTP
+      - "8025:8025"
+      - "1025:1025"
 
 networks:
   ordex:
